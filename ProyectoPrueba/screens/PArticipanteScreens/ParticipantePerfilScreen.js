@@ -8,10 +8,10 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import { globalStyles } from '../styles/globalStyles';
-import { colors, spacing, borderRadius, typography } from '../styles/theme';
-import Header from '../components/Header';
-import BottomNav from '../components/BottomNav';
+import { globalStyles } from '../../styles/globalStyles';
+import { colors, spacing, borderRadius, typography } from '../../styles/theme';
+import Header from '../../components/Header';
+import BottomNav from '../../components/BottomNav';
 
 export default function PerfilParticipanteScreen() {
   return (

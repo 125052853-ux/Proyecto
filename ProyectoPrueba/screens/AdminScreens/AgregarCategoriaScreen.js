@@ -1,4 +1,7 @@
-//Screen de editar categoria
+/**
+ * screens/AgregarCategoriaScreen.js
+ * Pantalla para que el administrador agregue una nueva categoría
+ */
 
 import React from 'react';
 import {
@@ -8,28 +11,28 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import { globalStyles } from '../styles/globalStyles';
-import { colors, spacing, borderRadius, typography } from '../styles/theme';
-import Header from '../components/Header';
-import Input from '../components/Input';
-import Button from '../components/Button';
-import BottomNav from '../components/BottomNav';
+import { globalStyles } from '../../styles/globalStyles';
+import { colors, spacing, borderRadius, typography } from '../../styles/theme';
+import Header from '../../components/Header';
+import Input from '../../components/Input';
+import Button from '../../components/Button';
+import BottomNav from '../../components/BottomNav';
 
-export default function EditarCategoriaScreen() {
+export default function AgregarCategoriaScreen() {
   const opcionesIcono = [
-    { id: '1', emoji: '💻', fondo: '#DCE6F8', borde: true },
-    { id: '2', emoji: '💬', fondo: '#D1FAE5', borde: false },
-    { id: '3', emoji: '🎨', fondo: '#FEF3C7', borde: false },
-    { id: '4', emoji: '📖', fondo: '#EDE9FE', borde: false },
-    { id: '5', emoji: '🎵', fondo: '#FCE7F3', borde: false },
+    { id: '1', emoji: '💻', bg: '#DCE6F8', borde: true },
+    { id: '2', emoji: '💬', bg: '#D1FAE5', borde: false },
+    { id: '3', emoji: '🎨', bg: '#FEF3C7', borde: false },
+    { id: '4', emoji: '📖', bg: '#EDE9FE', borde: false },
+    { id: '5', emoji: '🎵', bg: '#FCE7F3', borde: false },
   ];
 
   return (
     <View style={globalStyles.screenContainer}>
       {/* Encabezado */}
       <Header
-        title="Editar categoría"
-        subtitle="Modifica los datos de la categoría"
+        title="Agregar categoría"
+        subtitle="Crea una nueva categoría"
         showBack={true}
         rightComponent={
           <View style={globalStyles.adminProfilePill}>
@@ -39,49 +42,49 @@ export default function EditarCategoriaScreen() {
         }
       />
 
-      {/* Contenido */}
+      {/* Contenido en fondo gris */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Tarjeta de Formulario con datos precargados */}
+          {/* Tarjeta con campos de formulario */}
           <View style={estilos.tarjetaFormulario}>
             <Input
               label="Nombre de la categoría"
-              value="Tecnología"
+              placeholder="Ej. Cocina"
             />
 
             <Input
               label="Descripción"
-              value="Haz una pequeña descripcion."
+              placeholder="Describe qué habilidades incluye esta categoría."
               multiline={true}
               numberOfLines={4}
             />
           </View>
 
-          {/* Selector de Color e Ícono */}
+          {/* Tarjeta Selección de Color e Ícono */}
           <View style={estilos.tarjetaSeleccionIcono}>
             <Text style={estilos.tituloSeccion}>Color e icono</Text>
 
             <View style={estilos.filaIconos}>
-              {opcionesIcono.map((opcion) => (
+              {opcionesIcono.map((opc) => (
                 <TouchableOpacity
-                  key={opcion.id}
+                  key={opc.id}
                   style={[
                     estilos.opcionIcono,
-                    { backgroundColor: opcion.fondo },
-                    opcion.borde && estilos.opcionIconoSeleccionada,
+                    { backgroundColor: opc.bg },
+                    opc.borde && estilos.opcionIconoSeleccionada,
                   ]}
                   activeOpacity={0.7}
                 >
-                  <Text style={estilos.emojiOpcion}>{opcion.emoji}</Text>
+                  <Text style={estilos.emojiOpcion}>{opc.emoji}</Text>
                 </TouchableOpacity>
               ))}
             </View>
           </View>
 
-          {/* Botones Cancelar y Guardar cambios */}
+          {/* Botones Cancelar y Guardar categoría */}
           <View style={estilos.filaBotones}>
             <Button
               title="Cancelar"
@@ -89,23 +92,15 @@ export default function EditarCategoriaScreen() {
               style={estilos.botonCancelar}
             />
             <Button
-              title="Guardar cambios"
+              title="Guardar categoría"
               icon={<Text style={estilos.iconoCheck}>✓</Text>}
               style={estilos.botonGuardar}
             />
           </View>
-
-          {/* Botón Eliminar categoría */}
-          <Button
-            title="Eliminar categoría"
-            variant="danger"
-            icon={<Text style={{ marginRight: 6 }}>🗑️</Text>}
-            style={estilos.botonEliminar}
-          />
         </ScrollView>
       </View>
 
-      {/* Navegación inferior */}
+      {/* Barra de navegación inferior */}
       <BottomNav role="admin" activeTab="Categorias" />
     </View>
   );
@@ -177,8 +172,5 @@ const estilos = StyleSheet.create({
     color: colors.white,
     fontSize: 14,
     fontWeight: 'bold',
-  },
-  botonEliminar: {
-    marginTop: spacing.md,
   },
 });

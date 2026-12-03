@@ -8,10 +8,10 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import { globalStyles } from '../styles/globalStyles';
-import { colors, spacing, borderRadius, typography } from '../styles/theme';
-import CategoryIcon from '../components/CategoryIcon';
-import BottomNav from '../components/BottomNav';
+import { globalStyles } from '../../styles/globalStyles';
+import { colors, spacing, borderRadius, typography } from '../../styles/theme';
+import CategoryIcon from '../../components/CategoryIcon';
+import BottomNav from '../../components/BottomNav';
 
 export default function InicioParticipanteScreen() {
   const serviciosDisponibles = [
