@@ -2,7 +2,7 @@
  * App.js
  */
 import React, { useState } from 'react';
-import { SafeAreaView, StatusBar, StyleSheet, ScrollView, Button, Text, View } from 'react-native';
+import { SafeAreaView, StatusBar, StyleSheet, ScrollView, Button, Text, View, Platform } from 'react-native';
 import { colors } from './styles/theme';
 
 // Importación de todas las pantallas
@@ -85,7 +85,7 @@ export default function App() {
       ) : (
         <View style={{ flex: 1 }}>
           <View style={styles.header}>
-            <Button title="← Volver al Menú" onPress={() => setPantallaActual('Menu')} color="#666" />
+            <Button title=" Volver al Menú" onPress={() => setPantallaActual('Menu')} color="#666" />
           </View>
           {renderizarPantalla()}
         </View>
@@ -116,6 +116,7 @@ const styles = StyleSheet.create({
   },
   header: {
     padding: 10,
+    marginTop: Platform.OS === 'android' ? StatusBar.currentHeight + 15 : 40,
     backgroundColor: '#eaeaea',
     alignItems: 'flex-start',
     borderBottomWidth: 1,
