@@ -1,6 +1,4 @@
-//Screen de admin categorias
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,13 +7,15 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import CategoryIcon from '../../components/CategoryIcon';
-import BottomNav from '../../components/BottomNav';
 
-export default function AdminCategoriesScreen() {
+export default function AdminCategoriasScreen() {
+  const [busqueda, setBusqueda] = useState('');
+
   const categories = [
     {
       id: '1',
@@ -50,8 +50,7 @@ export default function AdminCategoriesScreen() {
       id: '4',
       type: 'education',
       name: 'Educación',
-      description:
-        'Conocimientos y habilidades en enseñanza y aprendizaje.',
+      description: 'Conocimientos y habilidades en enseñanza y aprendizaje.',
       skillsCount: '6 habilidades',
       pillBg: '#EDE9FE',
       pillColor: '#6B21A8',
@@ -68,37 +67,41 @@ export default function AdminCategoriesScreen() {
     },
   ];
 
+  const filtradas = categories.filter(
+    (c) =>
+      c.name.toLowerCase().includes(busqueda.toLowerCase()) ||
+      c.description.toLowerCase().includes(busqueda.toLowerCase())
+  );
+
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Categorías"
         subtitle="Gestiona las categorías del sistema"
-        showBack={true}
+        showBack={false}
         rightComponent={
-          <View style={globalStyles.adminProfilePill}>
+          <TouchableOpacity
+            style={globalStyles.adminProfilePill}
+            onPress={() => router.push('/(admin)/perfil')}
+          >
             <Text style={{ marginRight: 4 }}>👤</Text>
             <Text style={globalStyles.adminProfileText}>Administrador ▾</Text>
-          </View>
+          </TouchableOpacity>
         }
       />
 
-      {/* Cuerpo principal */}
       <View style={styles.body}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-          {/* Tarjetas Estadísticas */}
           <View style={globalStyles.statsRow}>
-            {/* Card 1: Categorías */}
             <View style={[globalStyles.statCard, globalStyles.statCardBlue]}>
               <Text style={{ fontSize: 24, marginBottom: 2 }}>📁</Text>
               <Text style={globalStyles.statNumber}>5</Text>
               <Text style={globalStyles.statLabel}>Categorías registradas</Text>
             </View>
 
-            {/* Card 2: Habilidades */}
             <View style={[globalStyles.statCard, globalStyles.statCardGreen]}>
               <Text style={{ fontSize: 24, marginBottom: 2 }}>🧑</Text>
               <Text style={globalStyles.statNumber}>42</Text>
@@ -106,7 +109,6 @@ export default function AdminCategoriesScreen() {
             </View>
           </View>
 
-          {/* Fila Búsqueda + Botón Agregar Categoría */}
           <View style={styles.actionRow}>
             <View style={styles.searchBox}>
               <Text style={styles.searchIcon}>🔍</Text>
@@ -114,38 +116,35 @@ export default function AdminCategoriesScreen() {
                 style={styles.searchInput}
                 placeholder="Buscar categoría..."
                 placeholderTextColor={colors.textMuted}
+                value={busqueda}
+                onChangeText={setBusqueda}
               />
             </View>
 
             <TouchableOpacity
               style={styles.addCategoryButton}
               activeOpacity={0.8}
+              onPress={() => router.push('/agregar-categoria')}
             >
               <Text style={styles.addCategoryPlus}>＋</Text>
               <Text style={styles.addCategoryText}>Agregar categoría</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Listado de Categorías */}
-          {categories.map((cat) => (
-            <View key={cat.id} style={styles.categoryCard}>
+          {filtradas.map((cat) => (
+            <TouchableOpacity
+              key={cat.id}
+              style={styles.categoryCard}
+              activeOpacity={0.85}
+              onPress={() => router.push('/editar-categoria')}
+            >
               <CategoryIcon type={cat.type} size={48} />
 
               <View style={styles.categoryInfo}>
                 <View style={styles.categoryTitleRow}>
                   <Text style={styles.categoryName}>{cat.name}</Text>
-                  <View
-                    style={[
-                      styles.skillsBadge,
-                      { backgroundColor: cat.pillBg },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.skillsBadgeText,
-                        { color: cat.pillColor },
-                      ]}
-                    >
+                  <View style={[styles.skillsBadge, { backgroundColor: cat.pillBg }]}>
+                    <Text style={[styles.skillsBadgeText, { color: cat.pillColor }]}>
                       {cat.skillsCount}
                     </Text>
                   </View>
@@ -154,16 +153,16 @@ export default function AdminCategoriesScreen() {
                 <Text style={styles.categoryDesc}>{cat.description}</Text>
               </View>
 
-              <TouchableOpacity style={styles.dotsButton}>
+              <TouchableOpacity
+                style={styles.dotsButton}
+                onPress={() => router.push('/editar-categoria')}
+              >
                 <Text style={styles.dotsText}>⋮</Text>
               </TouchableOpacity>
-            </View>
+            </TouchableOpacity>
           ))}
         </ScrollView>
       </View>
-
-      {/* Navegación inferior Admin */}
-      <BottomNav role="admin" activeTab="Categorias" />
     </View>
   );
 }

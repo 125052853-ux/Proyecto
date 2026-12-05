@@ -1,6 +1,4 @@
-//Screen de agregar habilidad
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,43 +6,45 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Input from '../../components/Input';
 import Button from '../../components/Button';
-import BottomNav from '../../components/BottomNav';
 
 export default function AgregarHabilidadScreen() {
+  const [nombre, setNombre] = useState('');
+  const [descripcion, setDescripcion] = useState('');
+  const [nivelSel, setNivelSel] = useState('intermediate');
+
   const niveles = [
-    { id: 'basic', etiqueta: 'Básico', seleccionado: false },
-    { id: 'intermediate', etiqueta: 'Intermedio', seleccionado: true },
-    { id: 'advanced', etiqueta: 'Avanzado', seleccionado: false },
+    { id: 'basic', etiqueta: 'Básico' },
+    { id: 'intermediate', etiqueta: 'Intermedio' },
+    { id: 'advanced', etiqueta: 'Avanzado' },
   ];
 
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Agregar habilidad"
         subtitle="Registra una nueva habilidad"
         showBack={true}
       />
 
-      {/* Contenido en ScrollView */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Tarjeta de Formulario */}
           <View style={estilos.tarjetaFormulario}>
             <Input
               label="Nombre de la habilidad"
               placeholder="Ej. Programación en Python"
+              value={nombre}
+              onChangeText={setNombre}
             />
 
-            {/* Selector de Categoría */}
             <View style={estilos.grupoCampo}>
               <Text style={estilos.etiquetaCampo}>Categoría</Text>
               <TouchableOpacity style={estilos.botonDesplegable} activeOpacity={0.7}>
@@ -58,59 +58,61 @@ export default function AgregarHabilidadScreen() {
               </TouchableOpacity>
             </View>
 
-            {/* Selector de Nivel (Píldoras) */}
             <View style={estilos.grupoCampo}>
               <Text style={estilos.etiquetaCampo}>Nivel</Text>
               <View style={estilos.filaPildorasNivel}>
-                {niveles.map((nivel) => (
-                  <TouchableOpacity
-                    key={nivel.id}
-                    style={[
-                      estilos.pildoraNivel,
-                      nivel.seleccionado && estilos.pildoraNivelSeleccionada,
-                    ]}
-                    activeOpacity={0.7}
-                  >
-                    <Text
+                {niveles.map((nivel) => {
+                  const seleccionado = nivelSel === nivel.id;
+                  return (
+                    <TouchableOpacity
+                      key={nivel.id}
                       style={[
-                        estilos.textoPildoraNivel,
-                        nivel.seleccionado && estilos.textoPildoraNivelSeleccionada,
+                        estilos.pildoraNivel,
+                        seleccionado && estilos.pildoraNivelSeleccionada,
                       ]}
+                      activeOpacity={0.7}
+                      onPress={() => setNivelSel(nivel.id)}
                     >
-                      {nivel.etiqueta}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
+                      <Text
+                        style={[
+                          estilos.textoPildoraNivel,
+                          seleccionado && estilos.textoPildoraNivelSeleccionada,
+                        ]}
+                      >
+                        {nivel.etiqueta}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
               </View>
             </View>
 
-            {/* Descripción */}
             <Input
               label="Descripción"
               placeholder="Cuenta qué sabes hacer y qué puedes enseñar."
               multiline={true}
               numberOfLines={4}
+              value={descripcion}
+              onChangeText={setDescripcion}
             />
           </View>
 
-          {/* Botones de acción */}
           <View style={estilos.filaBotones}>
             <Button
               title="Cancelar"
               variant="secondary"
               style={estilos.botonCancelar}
+              onPress={() => router.back()}
             />
             <Button
               title="Guardar habilidad"
               icon={<Text style={estilos.iconoCheck}>✓</Text>}
               style={estilos.botonGuardar}
+              onPress={() => router.back()}
             />
           </View>
         </ScrollView>
       </View>
-
-      {/* Navegación inferior */}
-      <BottomNav role="participant" activeTab="MisHabilidades" />
     </View>
   );
 }

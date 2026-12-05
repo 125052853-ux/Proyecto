@@ -1,9 +1,4 @@
-/**
- * screens/AgregarCategoriaScreen.js
- * Pantalla para que el administrador agregue una nueva categoría
- */
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -11,25 +6,28 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Input from '../../components/Input';
 import Button from '../../components/Button';
-import BottomNav from '../../components/BottomNav';
 
 export default function AgregarCategoriaScreen() {
+  const [nombre, setNombre] = useState('');
+  const [descripcion, setDescripcion] = useState('');
+  const [iconoSel, setIconoSel] = useState('1');
+
   const opcionesIcono = [
-    { id: '1', emoji: '💻', bg: '#DCE6F8', borde: true },
-    { id: '2', emoji: '💬', bg: '#D1FAE5', borde: false },
-    { id: '3', emoji: '🎨', bg: '#FEF3C7', borde: false },
-    { id: '4', emoji: '📖', bg: '#EDE9FE', borde: false },
-    { id: '5', emoji: '🎵', bg: '#FCE7F3', borde: false },
+    { id: '1', emoji: '💻', bg: '#DCE6F8' },
+    { id: '2', emoji: '💬', bg: '#D1FAE5' },
+    { id: '3', emoji: '🎨', bg: '#FEF3C7' },
+    { id: '4', emoji: '📖', bg: '#EDE9FE' },
+    { id: '5', emoji: '🎵', bg: '#FCE7F3' },
   ];
 
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Agregar categoría"
         subtitle="Crea una nueva categoría"
@@ -42,17 +40,17 @@ export default function AgregarCategoriaScreen() {
         }
       />
 
-      {/* Contenido en fondo gris */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Tarjeta con campos de formulario */}
           <View style={estilos.tarjetaFormulario}>
             <Input
               label="Nombre de la categoría"
               placeholder="Ej. Cocina"
+              value={nombre}
+              onChangeText={setNombre}
             />
 
             <Input
@@ -60,10 +58,11 @@ export default function AgregarCategoriaScreen() {
               placeholder="Describe qué habilidades incluye esta categoría."
               multiline={true}
               numberOfLines={4}
+              value={descripcion}
+              onChangeText={setDescripcion}
             />
           </View>
 
-          {/* Tarjeta Selección de Color e Ícono */}
           <View style={estilos.tarjetaSeleccionIcono}>
             <Text style={estilos.tituloSeccion}>Color e icono</Text>
 
@@ -74,9 +73,10 @@ export default function AgregarCategoriaScreen() {
                   style={[
                     estilos.opcionIcono,
                     { backgroundColor: opc.bg },
-                    opc.borde && estilos.opcionIconoSeleccionada,
+                    iconoSel === opc.id && estilos.opcionIconoSeleccionada,
                   ]}
                   activeOpacity={0.7}
+                  onPress={() => setIconoSel(opc.id)}
                 >
                   <Text style={estilos.emojiOpcion}>{opc.emoji}</Text>
                 </TouchableOpacity>
@@ -84,24 +84,22 @@ export default function AgregarCategoriaScreen() {
             </View>
           </View>
 
-          {/* Botones Cancelar y Guardar categoría */}
           <View style={estilos.filaBotones}>
             <Button
               title="Cancelar"
               variant="secondary"
               style={estilos.botonCancelar}
+              onPress={() => router.back()}
             />
             <Button
               title="Guardar categoría"
               icon={<Text style={estilos.iconoCheck}>✓</Text>}
               style={estilos.botonGuardar}
+              onPress={() => router.back()}
             />
           </View>
         </ScrollView>
       </View>
-
-      {/* Barra de navegación inferior */}
-      <BottomNav role="admin" activeTab="Categorias" />
     </View>
   );
 }

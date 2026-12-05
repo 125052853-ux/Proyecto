@@ -1,6 +1,4 @@
-// Screen de cursos 
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -13,14 +11,16 @@ import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import CategoryIcon from '../../components/CategoryIcon';
-import BottomNav from '../../components/BottomNav';
 
 export default function CursosScreen() {
+  const [busqueda, setBusqueda] = useState('');
+  const [filtroSel, setFiltroSel] = useState('Todos');
+
   const filtros = [
-    { id: 'todos', etiqueta: 'Todos', seleccionado: true },
-    { id: 'tec', etiqueta: 'Tecnología', seleccionado: false },
-    { id: 'diseno', etiqueta: 'Diseño', seleccionado: false },
-    { id: 'idiomas', etiqueta: 'Idiomas', seleccionado: false },
+    { id: 'todos', etiqueta: 'Todos' },
+    { id: 'tec', etiqueta: 'Tecnología' },
+    { id: 'diseno', etiqueta: 'Diseño' },
+    { id: 'idiomas', etiqueta: 'Idiomas' },
   ];
 
   const cursos = [
@@ -44,7 +44,7 @@ export default function CursosScreen() {
       fechaHora: '14 oct · 6:00 pm',
       capacidad: 'Cupo 5/10',
       estaLleno: false,
-      tipo: 'music', // Mantenido por compatibilidad con CategoryIcon
+      tipo: 'music',
       fondoEtiqueta: '#FCE7F3',
       colorEtiqueta: '#9D174D',
     },
@@ -56,62 +56,69 @@ export default function CursosScreen() {
       fechaHora: '15 oct · 4:00 pm',
       capacidad: 'Cupo 10/10',
       estaLleno: true,
-      tipo: 'languages', // Mantenido por compatibilidad con CategoryIcon
+      tipo: 'languages',
       fondoEtiqueta: '#DCFCE7',
       colorEtiqueta: '#166534',
     },
   ];
 
+  const filtrados = cursos.filter((c) => {
+    const okFiltro = filtroSel === 'Todos' || c.categoria === filtroSel;
+    const okTexto = c.titulo.toLowerCase().includes(busqueda.toLowerCase());
+    return okFiltro && okTexto;
+  });
+
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Cursos"
         subtitle="Aprende en vivo con otros participantes"
         showBack={true}
       />
 
-      {/* Contenido en ScrollView */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Barra de Búsqueda */}
           <View style={estilos.barraBusqueda}>
             <Text style={estilos.iconoBusqueda}>🔍</Text>
             <TextInput
               style={estilos.entradaBusqueda}
               placeholder="Buscar cursos..."
               placeholderTextColor={colors.textMuted}
+              value={busqueda}
+              onChangeText={setBusqueda}
             />
           </View>
 
-          {/* Filtros de Categorías */}
           <View style={estilos.filaFiltros}>
-            {filtros.map((filtro) => (
-              <TouchableOpacity
-                key={filtro.id}
-                style={[
-                  estilos.filtro,
-                  filtro.seleccionado && estilos.filtroSeleccionado,
-                ]}
-                activeOpacity={0.7}
-              >
-                <Text
+            {filtros.map((filtro) => {
+              const seleccionado = filtroSel === filtro.etiqueta;
+              return (
+                <TouchableOpacity
+                  key={filtro.id}
                   style={[
-                    estilos.textoFiltro,
-                    filtro.seleccionado && estilos.textoFiltroSeleccionado,
+                    estilos.filtro,
+                    seleccionado && estilos.filtroSeleccionado,
                   ]}
+                  activeOpacity={0.7}
+                  onPress={() => setFiltroSel(filtro.etiqueta)}
                 >
-                  {filtro.etiqueta}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <Text
+                    style={[
+                      estilos.textoFiltro,
+                      seleccionado && estilos.textoFiltroSeleccionado,
+                    ]}
+                  >
+                    {filtro.etiqueta}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
 
-          {/* Tarjetas de Cursos */}
-          {cursos.map((curso) => (
+          {filtrados.map((curso) => (
             <View key={curso.id} style={estilos.tarjetaCurso}>
               <View style={estilos.filaSuperiorTarjeta}>
                 <CategoryIcon type={curso.tipo} size={48} />
@@ -135,17 +142,20 @@ export default function CursosScreen() {
                   </View>
                 </View>
 
-                {/* Insignia de Cupo */}
                 <View
                   style={[
                     estilos.insigniaCupo,
-                    curso.estaLleno ? estilos.insigniaCupoLleno : estilos.insigniaCupoDisponible,
+                    curso.estaLleno
+                      ? estilos.insigniaCupoLleno
+                      : estilos.insigniaCupoDisponible,
                   ]}
                 >
                   <Text
                     style={[
                       estilos.textoCupo,
-                      curso.estaLleno ? estilos.textoCupoLleno : estilos.textoCupoDisponible,
+                      curso.estaLleno
+                        ? estilos.textoCupoLleno
+                        : estilos.textoCupoDisponible,
                     ]}
                   >
                     {curso.capacidad}
@@ -153,7 +163,6 @@ export default function CursosScreen() {
                 </View>
               </View>
 
-              {/* Info de Instructor y Horario + Botón */}
               <View style={estilos.filaInferiorTarjeta}>
                 <View style={estilos.grupoMeta}>
                   <View style={estilos.filaInstructor}>
@@ -177,9 +186,6 @@ export default function CursosScreen() {
           ))}
         </ScrollView>
       </View>
-
-      {/* Navegación inferior Participante */}
-      <BottomNav role="participant" activeTab="Inicio" />
     </View>
   );
 }

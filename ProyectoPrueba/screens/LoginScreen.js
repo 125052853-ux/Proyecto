@@ -1,5 +1,4 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,16 +8,21 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { globalStyles } from '../styles/globalStyles';
-import { colors, spacing, borderRadius, typography } from '../styles/theme';
+import { colors, spacing, typography } from '../styles/theme';
 import Input from '../components/Input';
 import Button from '../components/Button';
 
 export default function LoginScreen() {
+  const [correo, setCorreo] = useState('');
+  const [contrasena, setContrasena] = useState('');
+  const [recordarme, setRecordarme] = useState(false);
+
   return (
     <View style={globalStyles.screenContainer}>
       {/* Cabecera institucional con Logo */}
       <View style={styles.heroSection}>
         <View style={styles.logoBadge}>
+          <Text style={{ fontSize: 28 }}>🕒</Text>
         </View>
         <Text style={styles.appTitle}>Banco de Tiempo y Talento</Text>
         <Text style={styles.appSubtitle}>
@@ -37,58 +41,65 @@ export default function LoginScreen() {
             Ingresa con tu cuenta para continuar
           </Text>
 
-          {/* Campo Correo Electrónico */}
           <Input
             label="Correo electrónico"
             placeholder="correo@ejemplo.com"
             keyboardType="email-address"
+            value={correo}
+            onChangeText={setCorreo}
           />
 
-          {/* Campo Contraseña */}
           <Input
             label="Contraseña"
             placeholder="Ingresa tu contraseña"
             secureTextEntry={true}
+            value={contrasena}
+            onChangeText={setContrasena}
           />
 
-          {/* Opciones Recordarme y Olvidaste tu contraseña */}
           <View style={styles.optionsRow}>
-            <TouchableOpacity style={styles.rememberRow} activeOpacity={0.7}>
-              <View style={styles.checkbox} />
-              <Text style={styles.rememberText}>Recordarme</Text>
+            <TouchableOpacity
+              style={styles.rememberRow}
+              activeOpacity={0.7}
+              onPress={() => setRecordarme(!recordarme)}
+            >
+              
             </TouchableOpacity>
 
             <TouchableOpacity
               activeOpacity={0.7}
               onPress={() => router.push('/olvido')}
             >
-              <Text style={styles.forgotText}>
-                ¿Olvidaste tu contraseña?
-              </Text>
+              <Text style={styles.forgotText}>¿Olvidaste tu contraseña?</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Botón Principal */}
           <Button
             title="Iniciar sesión"
             style={styles.loginButton}
             onPress={() => router.replace('/(tabs)')}
           />
 
-          {/* Botón Continuar como invitado */}
           <Button
             title="Continuar como invitado"
             variant="secondary"
+            style={styles.secondaryBtn}
             onPress={() => router.replace('/(tabs)')}
           />
 
           <Button
             title="Entrar como administrador (prueba)"
             variant="outline"
+            style={styles.secondaryBtn}
             onPress={() => router.replace('/(admin)')}
           />
 
-          {/* Enlace Crear cuenta */}
+          <Button
+            title="Entrar como Root (prueba)"
+            variant="outline"
+            onPress={() => router.replace('/(root)')}
+          />
+
           <View style={styles.footerRow}>
             <Text style={styles.noAccountText}>¿No tienes cuenta? </Text>
             <TouchableOpacity
@@ -147,10 +158,6 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xl,
     marginTop: 4,
   },
-  inputPrefixIcon: {
-    fontSize: 16,
-    color: colors.textSecondary,
-  },
   optionsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -169,6 +176,17 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     marginRight: 8,
     backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkboxChecked: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+  },
+  checkboxMark: {
+    color: colors.white,
+    fontSize: 11,
+    fontWeight: 'bold',
   },
   rememberText: {
     fontSize: typography.fontSizes.xs,
@@ -180,22 +198,10 @@ const styles = StyleSheet.create({
     fontWeight: typography.fontWeights.semiBold,
   },
   loginButton: {
-    marginBottom: spacing.xl,
+    marginBottom: spacing.md,
   },
-  dividerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: spacing.lg,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: colors.border,
-  },
-  dividerText: {
-    marginHorizontal: spacing.md,
-    fontSize: typography.fontSizes.xs,
-    color: colors.textMuted,
+  secondaryBtn: {
+    marginBottom: spacing.md,
   },
   footerRow: {
     flexDirection: 'column',

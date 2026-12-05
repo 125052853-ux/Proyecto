@@ -1,19 +1,13 @@
-/**
- * components/StatCard.js
- * Tarjeta estadística compacta con número destacado y etiqueta
- */
-
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { globalStyles } from '../styles/globalStyles';
-import { colors, spacing, borderRadius, typography } from '../styles/theme';
 
 export default function StatCard({
   icon,
   number,
   label,
   sublabel,
-  variant = 'blue', // 'blue' | 'green' | 'yellow' | 'pink'
+  variant = 'blue',
   style,
 }) {
   const getCardBg = () => {

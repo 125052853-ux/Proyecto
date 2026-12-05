@@ -1,12 +1,7 @@
-/**
- * components/Input.js
- * Campo de texto reutilizable con etiqueta, icono opcional y soporte multilínea
- */
-
 import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { globalStyles } from '../styles/globalStyles';
-import { colors, spacing, borderRadius, typography } from '../styles/theme';
+import { colors, spacing } from '../styles/theme';
 
 export default function Input({
   label,

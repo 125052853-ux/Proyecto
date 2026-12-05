@@ -31,6 +31,26 @@ export default function ParticipanteLayout() {
       />
 
       <Tabs.Screen
+        name="publicar"
+        options={{
+          title: "Publicar",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="add-circle-outline" color={color} size={size} />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="solicitudes"
+        options={{
+          title: "Solicitudes",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="document-text-outline" color={color} size={size} />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
         name="perfil"
         options={{
           title: "Perfil",

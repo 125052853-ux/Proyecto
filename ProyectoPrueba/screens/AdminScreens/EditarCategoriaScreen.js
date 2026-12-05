@@ -1,6 +1,4 @@
-//Screen de editar categoria
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,25 +6,28 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Input from '../../components/Input';
 import Button from '../../components/Button';
-import BottomNav from '../../components/BottomNav';
 
 export default function EditarCategoriaScreen() {
+  const [nombre, setNombre] = useState('Tecnología');
+  const [descripcion, setDescripcion] = useState('Haz una pequeña descripcion.');
+  const [iconoSel, setIconoSel] = useState('1');
+
   const opcionesIcono = [
-    { id: '1', emoji: '💻', fondo: '#DCE6F8', borde: true },
-    { id: '2', emoji: '💬', fondo: '#D1FAE5', borde: false },
-    { id: '3', emoji: '🎨', fondo: '#FEF3C7', borde: false },
-    { id: '4', emoji: '📖', fondo: '#EDE9FE', borde: false },
-    { id: '5', emoji: '🎵', fondo: '#FCE7F3', borde: false },
+    { id: '1', emoji: '💻', fondo: '#DCE6F8' },
+    { id: '2', emoji: '💬', fondo: '#D1FAE5' },
+    { id: '3', emoji: '🎨', fondo: '#FEF3C7' },
+    { id: '4', emoji: '📖', fondo: '#EDE9FE' },
+    { id: '5', emoji: '🎵', fondo: '#FCE7F3' },
   ];
 
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Editar categoría"
         subtitle="Modifica los datos de la categoría"
@@ -39,28 +40,27 @@ export default function EditarCategoriaScreen() {
         }
       />
 
-      {/* Contenido */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Tarjeta de Formulario con datos precargados */}
           <View style={estilos.tarjetaFormulario}>
             <Input
               label="Nombre de la categoría"
-              value="Tecnología"
+              value={nombre}
+              onChangeText={setNombre}
             />
 
             <Input
               label="Descripción"
-              value="Haz una pequeña descripcion."
+              value={descripcion}
+              onChangeText={setDescripcion}
               multiline={true}
               numberOfLines={4}
             />
           </View>
 
-          {/* Selector de Color e Ícono */}
           <View style={estilos.tarjetaSeleccionIcono}>
             <Text style={estilos.tituloSeccion}>Color e icono</Text>
 
@@ -71,9 +71,10 @@ export default function EditarCategoriaScreen() {
                   style={[
                     estilos.opcionIcono,
                     { backgroundColor: opcion.fondo },
-                    opcion.borde && estilos.opcionIconoSeleccionada,
+                    iconoSel === opcion.id && estilos.opcionIconoSeleccionada,
                   ]}
                   activeOpacity={0.7}
+                  onPress={() => setIconoSel(opcion.id)}
                 >
                   <Text style={estilos.emojiOpcion}>{opcion.emoji}</Text>
                 </TouchableOpacity>
@@ -81,32 +82,30 @@ export default function EditarCategoriaScreen() {
             </View>
           </View>
 
-          {/* Botones Cancelar y Guardar cambios */}
           <View style={estilos.filaBotones}>
             <Button
               title="Cancelar"
               variant="secondary"
               style={estilos.botonCancelar}
+              onPress={() => router.back()}
             />
             <Button
               title="Guardar cambios"
               icon={<Text style={estilos.iconoCheck}>✓</Text>}
               style={estilos.botonGuardar}
+              onPress={() => router.back()}
             />
           </View>
 
-          {/* Botón Eliminar categoría */}
           <Button
             title="Eliminar categoría"
             variant="danger"
             icon={<Text style={{ marginRight: 6 }}>🗑️</Text>}
             style={estilos.botonEliminar}
+            onPress={() => router.back()}
           />
         </ScrollView>
       </View>
-
-      {/* Navegación inferior */}
-      <BottomNav role="admin" activeTab="Categorias" />
     </View>
   );
 }

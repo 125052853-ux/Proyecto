@@ -4,7 +4,6 @@ import { StyleSheet } from 'react-native';
 import { colors, spacing, borderRadius, typography } from './theme';
 
 export const globalStyles = StyleSheet.create({
-  // Contenedores principales
   screenContainer: {
     flex: 1,
     backgroundColor: colors.primary,
@@ -25,8 +24,6 @@ export const globalStyles = StyleSheet.create({
   scrollContent: {
     paddingBottom: 40,
   },
-
-  // Encabezados con fondo azul
   topHeaderContainer: {
     backgroundColor: colors.primary,
     paddingHorizontal: spacing.lg,
@@ -75,8 +72,6 @@ export const globalStyles = StyleSheet.create({
     fontWeight: typography.fontWeights.medium,
     marginRight: 4,
   },
-
-  // Tarjetas comunes
   card: {
     backgroundColor: colors.cardBackground,
     borderRadius: borderRadius.lg,
@@ -101,8 +96,6 @@ export const globalStyles = StyleSheet.create({
     color: colors.textSecondary,
     lineHeight: 18,
   },
-
-  // Cajas estadísticas (KPI cards)
   statsRow: {
     flexDirection: 'row',
     gap: spacing.md,
@@ -145,8 +138,6 @@ export const globalStyles = StyleSheet.create({
     color: colors.textMuted,
     marginTop: 2,
   },
-
-  // Formularios e inputs
   formGroup: {
     marginBottom: spacing.lg,
   },
@@ -191,8 +182,6 @@ export const globalStyles = StyleSheet.create({
     color: colors.textMuted,
     marginTop: 4,
   },
-
-  // Botones primarios, secundarios y de acción
   primaryButton: {
     backgroundColor: colors.primary,
     borderRadius: borderRadius.md,
@@ -257,8 +246,6 @@ export const globalStyles = StyleSheet.create({
     fontSize: typography.fontSizes.md,
     fontWeight: typography.fontWeights.semiBold,
   },
-
-  // Insignias (Badges / Tags)
   badge: {
     paddingHorizontal: 10,
     paddingVertical: 3,
@@ -298,39 +285,5 @@ export const globalStyles = StyleSheet.create({
   },
   badgePendingText: {
     color: '#92400E',
-  },
-
-  // Barra de navegación inferior
-  bottomNav: {
-    backgroundColor: colors.white,
-    borderTopWidth: 1,
-    borderTopColor: colors.borderLight,
-    height: 64,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingHorizontal: spacing.sm,
-  },
-  bottomNavItem: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-  },
-  bottomNavText: {
-    fontSize: 10,
-    color: colors.textSecondary,
-    marginTop: 3,
-  },
-  bottomNavTextActive: {
-    color: colors.primary,
-    fontWeight: typography.fontWeights.bold,
-  },
-  bottomNavIndicator: {
-    width: 24,
-    height: 3,
-    backgroundColor: colors.danger,
-    borderRadius: 2,
-    position: 'absolute',
-    top: 0,
   },
 });

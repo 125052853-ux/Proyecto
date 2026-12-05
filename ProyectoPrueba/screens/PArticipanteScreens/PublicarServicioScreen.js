@@ -1,5 +1,4 @@
-//Screen de publicar servicio
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,38 +6,38 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Input from '../../components/Input';
 import Button from '../../components/Button';
-import BottomNav from '../../components/BottomNav';
 
 export default function PublicarServicioScreen() {
+  const [titulo, setTitulo] = useState('');
+  const [descripcion, setDescripcion] = useState('');
+
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Publicar servicio"
         subtitle="Comparte tus habilidades con otros"
-        showBack={true}
+        showBack={false}
       />
 
-      {/* Contenido en ScrollView */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Tarjeta de Formulario */}
           <View style={estilos.tarjetaFormulario}>
-            {/* Título del servicio */}
             <Input
               label="Título del servicio"
               placeholder="Ej. Clases de programación en Python"
+              value={titulo}
+              onChangeText={setTitulo}
             />
 
-            {/* Categoría Dropdown */}
             <View style={estilos.grupoCampo}>
               <Text style={estilos.etiquetaCampo}>Categoría</Text>
               <TouchableOpacity style={estilos.botonDesplegable} activeOpacity={0.7}>
@@ -52,16 +51,16 @@ export default function PublicarServicioScreen() {
               </TouchableOpacity>
             </View>
 
-            {/* Descripción con contador */}
             <Input
               label="Descripción"
               placeholder="Describe en qué consiste tu servicio, qué aprenderá la persona y cómo lo llevarán a cabo."
               multiline={true}
               numberOfLines={4}
               charLimit={300}
+              value={descripcion}
+              onChangeText={setDescripcion}
             />
 
-            {/* Disponibilidad Dropdown */}
             <View style={estilos.grupoCampo}>
               <Text style={estilos.etiquetaCampo}>Disponibilidad (opcional)</Text>
               <TouchableOpacity style={estilos.botonDesplegable} activeOpacity={0.7}>
@@ -76,17 +75,14 @@ export default function PublicarServicioScreen() {
             </View>
           </View>
 
-          {/* Botón Principal Publicar */}
           <Button
             title="Publicar servicio"
             icon={<Text style={estilos.iconoEnviar}>✈️</Text>}
             style={estilos.botonPublicar}
+            onPress={() => router.push('/(tabs)')}
           />
         </ScrollView>
       </View>
-
-      {/* Navegación inferior con pestaña Publicar activa */}
-      <BottomNav role="participant" activeTab="Publicar" />
     </View>
   );
 }

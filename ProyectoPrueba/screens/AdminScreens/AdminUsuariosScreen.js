@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,13 +7,16 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Badge from '../../components/Badge';
-import BottomNav from '../../components/BottomNav';
 
-export default function AdminUsersScreen() {
+export default function AdminUsuariosScreen() {
+  const [busqueda, setBusqueda] = useState('');
+  const [filtroRol, setFiltroRol] = useState('Todos');
+
   const usersList = [
     {
       id: '1',
@@ -47,33 +50,39 @@ export default function AdminUsersScreen() {
       status: 'Activo',
       avatarBg: '#EDE9FE',
     },
-  
   ];
+
+  const filtrados = usersList.filter((user) => {
+    const coincideRol = filtroRol === 'Todos' || user.role === filtroRol;
+    const coincideTexto =
+      user.name.toLowerCase().includes(busqueda.toLowerCase()) ||
+      user.email.toLowerCase().includes(busqueda.toLowerCase());
+    return coincideRol && coincideTexto;
+  });
 
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Usuarios"
         subtitle="Gestiona los usuarios del sistema"
-        showBack={true}
+        showBack={false}
         rightComponent={
-          <View style={globalStyles.adminProfilePill}>
-            <Text style={{ marginRight: 4 }}></Text>
+          <TouchableOpacity
+            style={globalStyles.adminProfilePill}
+            onPress={() => router.push('/(admin)/perfil')}
+          >
+            <Text style={{ marginRight: 4 }}>👤</Text>
             <Text style={globalStyles.adminProfileText}>Administrador ▾</Text>
-          </View>
+          </TouchableOpacity>
         }
       />
 
-      {/* Contenido en fondo gris suave */}
       <View style={styles.body}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-          {/* Tarjetas Estadísticas */}
           <View style={globalStyles.statsRow}>
-            {/* Card 1: Registrados */}
             <View style={[globalStyles.statCard, globalStyles.statCardBlue]}>
               <View style={styles.statIconBadge}>
                 <Text style={{ fontSize: 22 }}>👥</Text>
@@ -84,7 +93,6 @@ export default function AdminUsersScreen() {
               <Text style={globalStyles.statSubLabel}>3 Participantes</Text>
             </View>
 
-            {/* Card 2: Activos */}
             <View style={[globalStyles.statCard, globalStyles.statCardGreen]}>
               <View style={styles.statIconBadge}>
                 <Text style={{ fontSize: 22 }}>👤</Text>
@@ -95,49 +103,52 @@ export default function AdminUsersScreen() {
             </View>
           </View>
 
-          {/* Barra de búsqueda con botón + */}
           <View style={styles.searchBarContainer}>
             <Text style={styles.searchIcon}>🔍</Text>
             <TextInput
               style={styles.searchInput}
               placeholder="Buscar usuario por nombre o correo..."
               placeholderTextColor={colors.textMuted}
+              value={busqueda}
+              onChangeText={setBusqueda}
             />
-            <TouchableOpacity style={styles.searchPlusButton}>
+            <TouchableOpacity
+              style={styles.searchPlusButton}
+              onPress={() => router.push('/agregar-administrador')}
+            >
               <Text style={styles.searchPlusIcon}>＋</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Filtros rápidos (Chips) */}
           <View style={styles.filterChipsRow}>
-            <TouchableOpacity
-              style={[styles.filterChip, styles.filterChipActive]}
-            >
-              <Text
-                style={[styles.filterChipText, styles.filterChipTextActive]}
-              >
-                Todos (4)
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.filterChip}>
-              <Text style={styles.filterChipText}>Administradores (1)</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.filterChip}>
-              <Text style={styles.filterChipText}>Participantes (3)</Text>
-            </TouchableOpacity>
+            {[
+              { id: 'Todos', etiqueta: 'Todos (4)' },
+              { id: 'Administrador', etiqueta: 'Administradores (1)' },
+              { id: 'Participante', etiqueta: 'Participantes (3)' },
+            ].map((chip) => {
+              const activo = filtroRol === chip.id;
+              return (
+                <TouchableOpacity
+                  key={chip.id}
+                  style={[styles.filterChip, activo && styles.filterChipActive]}
+                  onPress={() => setFiltroRol(chip.id)}
+                >
+                  <Text
+                    style={[
+                      styles.filterChipText,
+                      activo && styles.filterChipTextActive,
+                    ]}
+                  >
+                    {chip.etiqueta}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
 
-          {/* Lista de Usuarios */}
-          {usersList.map((user) => (
+          {filtrados.map((user) => (
             <View key={user.id} style={styles.userCard}>
-              <View
-                style={[
-                  styles.userAvatar,
-                  { backgroundColor: user.avatarBg },
-                ]}
-              >
+              <View style={[styles.userAvatar, { backgroundColor: user.avatarBg }]}>
                 <Text style={styles.avatarEmoji}>👤</Text>
               </View>
 
@@ -167,9 +178,6 @@ export default function AdminUsersScreen() {
           ))}
         </ScrollView>
       </View>
-
-      {/* Navegación inferior Admin */}
-      <BottomNav role="admin" activeTab="Usuarios" />
     </View>
   );
 }

@@ -1,5 +1,4 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,23 +8,21 @@ import {
   TouchableOpacity,
   StatusBar,
 } from 'react-native';
-
+import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-
 import Header from '../../components/Header';
 import Button from '../../components/Button';
 import StatCard from '../../components/StatCard';
 import Input from '../../components/Input';
 import Card from '../../components/Card';
-
-import { colors, spacing, borderRadius } from '../../styles/theme';
+import { colors } from '../../styles/theme';
 
 const administradores = [
   {
     id: 1,
     nombre: 'Aaron Cuenca',
     correo: 'aaron.c@upq.edu.mx',
-    rol: 'Super admin',
+    rol: 'Root',
     iniciales: 'AC',
     color: '#E3E9FA',
     colorTexto: '#1D3B8B',
@@ -36,7 +33,7 @@ const administradores = [
     id: 2,
     nombre: 'Leonardo Suárez',
     correo: 'leonardo.s@upq.edu.mx',
-    rol: 'Moderador',
+    rol: 'Administrador',
     iniciales: 'LS',
     color: '#EAE7FC',
     colorTexto: '#5145CD',
@@ -47,7 +44,7 @@ const administradores = [
     id: 3,
     nombre: 'Antonio Ramírez',
     correo: 'antonio.r@upq.edu.mx',
-    rol: 'Soporte',
+    rol: 'Participante',
     iniciales: 'AR',
     color: '#DFF5E9',
     colorTexto: '#16864D',
@@ -58,7 +55,7 @@ const administradores = [
     id: 4,
     nombre: 'Jorge Barrera',
     correo: 'jorge.b@upq.edu.mx',
-    rol: 'Moderador',
+    rol: 'Administrador',
     iniciales: 'JB',
     color: '#FFF0DE',
     colorTexto: '#C76B00',
@@ -68,116 +65,75 @@ const administradores = [
 ];
 
 export default function GestionAdministradoresScreen() {
+  const [busqueda, setBusqueda] = useState('');
+  const [listaAdmins, setListaAdmins] = useState(administradores);
+
+  const filtrados = listaAdmins.filter(
+    (a) =>
+      a.nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
+      a.correo.toLowerCase().includes(busqueda.toLowerCase())
+  );
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar
-        backgroundColor={colors.primary}
-        barStyle="light-content"
-      />
+      <StatusBar backgroundColor={colors.primary} barStyle="light-content" />
 
-      {/* ENCABEZADO */}
       <Header
         title="Gestión de administradores"
         subtitle="Controla quién administra la plataforma"
         showBack={true}
       />
 
-      {/* CONTENIDO */}
       <View style={styles.body}>
-
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-
-          {/* BOTÓN AGREGAR */}
           <Button
             title="Agregar administrador"
-            icon={
-              <Ionicons
-                name="add"
-                size={19}
-                color="#FFFFFF"
-              />
-            }
+            icon={<Ionicons name="add" size={19} color="#FFFFFF" />}
             style={styles.addButton}
+            onPress={() => router.push('/agregar-administrador')}
           />
 
-          {/* ESTADÍSTICAS */}
           <View style={styles.statsContainer}>
-
             <StatCard
-              number="4"
+              number={String(listaAdmins.length)}
               label="Administradores"
               variant="blue"
               style={styles.stat}
             />
-
             <StatCard
-              number="3"
+              number={String(listaAdmins.filter((a) => a.activo).length)}
               label="Activos ahora"
               variant="green"
               style={styles.stat}
             />
-
-            <StatCard
-              number="3"
-              label="Roles"
-              style={styles.statPurple}
-            />
-
+            <StatCard number="3" label="Roles" style={styles.statPurple} />
           </View>
 
-          {/* BUSCADOR */}
           <View style={styles.searchContainer}>
             <Input
               placeholder="Buscar administrador..."
-              icon={
-                <Ionicons
-                  name="search-outline"
-                  size={17}
-                  color="#94A3B8"
-                />
-              }
+              value={busqueda}
+              onChangeText={setBusqueda}
+              icon={<Ionicons name="search-outline" size={17} color="#94A3B8" />}
               style={styles.searchInput}
             />
           </View>
 
-          {/* LISTA DE ADMINISTRADORES */}
-          {administradores.map((admin) => (
-
-            <Card
-              key={admin.id}
-              style={styles.adminCard}
-            >
-
-              {/* INFORMACIÓN PRINCIPAL */}
+          {filtrados.map((admin) => (
+            <Card key={admin.id} style={styles.adminCard}>
               <View style={styles.adminHeader}>
-
-                <View
-                  style={[
-                    styles.avatar,
-                    { backgroundColor: admin.color },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.avatarText,
-                      { color: admin.colorTexto },
-                    ]}
-                  >
+                <View style={[styles.avatar, { backgroundColor: admin.color }]}>
+                  <Text style={[styles.avatarText, { color: admin.colorTexto }]}>
                     {admin.iniciales}
                   </Text>
                 </View>
 
                 <View style={styles.adminInfo}>
-
                   <View style={styles.nameContainer}>
-                    <Text
-                      style={styles.adminName}
-                      numberOfLines={1}
-                    >
+                    <Text style={styles.adminName} numberOfLines={1}>
                       {admin.nombre}
                     </Text>
 
@@ -191,148 +147,70 @@ export default function GestionAdministradoresScreen() {
                           : styles.supportBadge,
                       ]}
                     >
-                      <Text
-                        style={[
-                          styles.roleText,
-                          { color: admin.colorTexto },
-                        ]}
-                      >
+                      <Text style={[styles.roleText, { color: admin.colorTexto }]}>
                         {admin.rol}
                       </Text>
                     </View>
                   </View>
 
-                  <Text style={styles.email}>
-                    {admin.correo}
-                  </Text>
-
+                  <Text style={styles.email}>{admin.correo}</Text>
                 </View>
 
-                {/* ACCIONES */}
                 <View style={styles.actions}>
-
-                  <TouchableOpacity style={styles.actionButton}>
-                    <Ionicons
-                      name="pencil"
-                      size={17}
-                      color="#374151"
-                    />
+                  <TouchableOpacity
+                    style={styles.actionButton}
+                    onPress={() => router.push('/agregar-administrador')}
+                  >
+                    <Ionicons name="pencil" size={17} color="#374151" />
                   </TouchableOpacity>
 
-                  <TouchableOpacity style={styles.actionButton}>
-                    <Ionicons
-                      name="trash"
-                      size={17}
-                      color="#E11D48"
-                    />
+                  <TouchableOpacity
+                    style={styles.actionButton}
+                    onPress={() =>
+                      setListaAdmins(listaAdmins.filter((item) => item.id !== admin.id))
+                    }
+                  >
+                    <Ionicons name="trash" size={17} color="#E11D48" />
                   </TouchableOpacity>
-
                 </View>
-
               </View>
 
-              {/* ÚLTIMO ACCESO */}
               <View style={styles.adminFooter}>
-
                 <View style={styles.accessContainer}>
-                  <Ionicons
-                    name="time-outline"
-                    size={13}
-                    color="#64748B"
-                  />
-
-                  <Text style={styles.accessText}>
-                    Último acceso: {admin.acceso}
-                  </Text>
+                  <Ionicons name="time-outline" size={13} color="#64748B" />
+                  <Text style={styles.accessText}>Último acceso: {admin.acceso}</Text>
                 </View>
 
                 <View style={styles.statusContainer}>
-
                   <View
                     style={[
                       styles.statusDot,
-                      {
-                        backgroundColor: admin.activo
-                          ? '#22A06B'
-                          : '#CBD5E1',
-                      },
+                      { backgroundColor: admin.activo ? '#22A06B' : '#CBD5E1' },
                     ]}
                   />
-
                   <Text
                     style={[
                       styles.statusText,
-                      {
-                        color: admin.activo
-                          ? '#16864D'
-                          : '#94A3B8',
-                      },
+                      { color: admin.activo ? '#16864D' : '#94A3B8' },
                     ]}
                   >
                     {admin.activo ? 'Activo' : 'Inactivo'}
                   </Text>
-
                 </View>
-
               </View>
-
             </Card>
-
           ))}
-
         </ScrollView>
       </View>
-
-      {/* NAVEGACIÓN INFERIOR */}
-      <View style={styles.bottomNav}>
-
-        {[
-          { label: 'Panel', icon: 'stats-chart' },
-          { label: 'Usuarios', icon: 'people' },
-          { label: 'Admins', icon: 'shield-checkmark' },
-          { label: 'Reportes', icon: 'document-text' },
-          { label: 'Perfil', icon: 'person' },
-        ].map((item) => {
-
-          const active = item.label === 'Admins';
-
-          return (
-            <View key={item.label} style={styles.navItem}>
-
-              {active && <View style={styles.navIndicator} />}
-
-              <Ionicons
-                name={active ? item.icon : `${item.icon}-outline`}
-                size={19}
-                color={active ? colors.primary : '#64748B'}
-              />
-
-              <Text
-                style={[
-                  styles.navText,
-                  active && styles.navTextActive,
-                ]}
-              >
-                {item.label}
-              </Text>
-
-            </View>
-          );
-        })}
-
-      </View>
-
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-
   container: {
     flex: 1,
     backgroundColor: colors.primary,
   },
-
   body: {
     flex: 1,
     backgroundColor: colors.background,
@@ -341,12 +219,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingTop: 15,
   },
-
   scrollContent: {
     paddingBottom: 15,
   },
-
-  // BOTÓN AGREGAR
   addButton: {
     height: 43,
     borderRadius: 9,
@@ -354,14 +229,11 @@ const styles = StyleSheet.create({
     elevation: 0,
     shadowOpacity: 0,
   },
-
-  // ESTADÍSTICAS
   statsContainer: {
     flexDirection: 'row',
     gap: 8,
     marginBottom: 11,
   },
-
   stat: {
     flex: 1,
     height: 51,
@@ -371,7 +243,6 @@ const styles = StyleSheet.create({
     marginBottom: 0,
     borderRadius: 12,
   },
-
   statPurple: {
     flex: 1,
     height: 51,
@@ -382,8 +253,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginBottom: 0,
   },
-
-  // BUSCADOR
   searchContainer: {
     height: 39,
     backgroundColor: '#FFFFFF',
@@ -394,12 +263,9 @@ const styles = StyleSheet.create({
     marginBottom: 11,
     justifyContent: 'center',
   },
-
   searchInput: {
     marginBottom: 0,
   },
-
-  // TARJETAS
   adminCard: {
     padding: 11,
     borderRadius: 12,
@@ -409,13 +275,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E9EDF3',
   },
-
   adminHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 39,
   },
-
   avatar: {
     width: 40,
     height: 40,
@@ -424,73 +288,57 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 10,
   },
-
   avatarText: {
     fontSize: 14,
     fontWeight: '700',
   },
-
   adminInfo: {
     flex: 1,
     justifyContent: 'center',
   },
-
   nameContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: 5,
   },
-
   adminName: {
     fontSize: 12,
     fontWeight: '700',
     color: colors.textPrimary,
   },
-
   email: {
     fontSize: 10,
     color: colors.textSecondary,
     marginTop: 3,
   },
-
-  // ROLES
   roleBadge: {
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 20,
   },
-
   superAdminBadge: {
     backgroundColor: '#E0E7FF',
   },
-
   moderatorBadge: {
     backgroundColor: '#EAE7FC',
   },
-
   supportBadge: {
     backgroundColor: '#DFF5E9',
   },
-
   roleText: {
     fontSize: 8,
     fontWeight: '700',
   },
-
-  // ACCIONES
   actions: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     marginLeft: 5,
   },
-
   actionButton: {
     padding: 3,
   },
-
-  // PIE DE TARJETA
   adminFooter: {
     borderTopWidth: 1,
     borderTopColor: '#EDF0F5',
@@ -500,71 +348,27 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-
   accessContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
   },
-
   accessText: {
     fontSize: 9,
     color: '#64748B',
   },
-
   statusContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
   },
-
   statusDot: {
     width: 7,
     height: 7,
     borderRadius: 5,
   },
-
   statusText: {
     fontSize: 9,
     fontWeight: '600',
   },
-
-  // NAVEGACIÓN
-  bottomNav: {
-    height: 64,
-    backgroundColor: '#FFFFFF',
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-  },
-
-  navItem: {
-    flex: 1,
-    height: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  navIndicator: {
-    position: 'absolute',
-    top: 0,
-    width: 27,
-    height: 3,
-    backgroundColor: '#E11D48',
-    borderRadius: 3,
-  },
-
-  navText: {
-    fontSize: 9,
-    color: '#64748B',
-    marginTop: 4,
-  },
-
-  navTextActive: {
-    color: colors.primary,
-    fontWeight: '700',
-  },
-
 });

@@ -1,6 +1,4 @@
-//Screen para confirmar servicio y definir horas
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,30 +7,32 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Button from '../../components/Button';
 import CategoryIcon from '../../components/CategoryIcon';
-import BottomNav from '../../components/BottomNav';
 
-export default function confirmareServicioScreen() {
+export default function ConfirmarServicioScreen() {
+  const [horas, setHoras] = useState(1);
+  const [mensaje, setMensaje] = useState(
+    'Hola, me interesa tu servicio. ¿Podemos coordinar días y horario?'
+  );
+
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Solicitar servicio"
         subtitle="Confirma tu solicitud"
         showBack={true}
       />
 
-      {/* Contenido en ScrollView */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Tarjeta Resumen del Servicio */}
           <View style={estilos.tarjetaResumenServicio}>
             <View style={estilos.filaInfoSuperior}>
               <CategoryIcon type="tech" size={48} />
@@ -62,28 +62,35 @@ export default function confirmareServicioScreen() {
             </View>
           </View>
 
-          {/* Tarjeta de Formulario de Solicitud */}
           <View style={estilos.tarjetaFormularioSolicitud}>
             <Text style={estilos.etiquetaCampo}>Mensaje para Jorge</Text>
             <TextInput
               style={estilos.inputMensaje}
-              value="Hola, me interesa tu servicio. ¿Podemos coordinar días y horario?"
+              value={mensaje}
+              onChangeText={setMensaje}
               multiline={true}
               numberOfLines={4}
             />
 
-            {/* Stepper Horas solicitadas */}
             <View style={estilos.filaContador}>
               <Text style={estilos.etiquetaContador}>Horas solicitadas</Text>
 
               <View style={estilos.controlesContador}>
-                <TouchableOpacity style={estilos.botonRestaContador} activeOpacity={0.7}>
+                <TouchableOpacity
+                  style={estilos.botonRestaContador}
+                  activeOpacity={0.7}
+                  onPress={() => setHoras(Math.max(1, horas - 1))}
+                >
                   <Text style={estilos.iconoRestaContador}>−</Text>
                 </TouchableOpacity>
 
-                <Text style={estilos.valorContador}>1</Text>
+                <Text style={estilos.valorContador}>{horas}</Text>
 
-                <TouchableOpacity style={estilos.botonSumaContador} activeOpacity={0.7}>
+                <TouchableOpacity
+                  style={estilos.botonSumaContador}
+                  activeOpacity={0.7}
+                  onPress={() => setHoras(Math.min(8, horas + 1))}
+                >
                   <Text style={estilos.iconoSumaContador}>＋</Text>
                 </TouchableOpacity>
               </View>
@@ -91,15 +98,16 @@ export default function confirmareServicioScreen() {
 
             <View style={estilos.divisor} />
 
-            {/* Desglose de Créditos */}
             <View style={estilos.filaCosto}>
               <Text style={estilos.etiquetaCosto}>Créditos disponibles</Text>
-              <Text style={estilos.valorCosto}>3 créditos</Text>
+              <Text style={estilos.valorCosto}>8 créditos</Text>
             </View>
 
             <View style={estilos.filaCosto}>
               <Text style={estilos.etiquetaCostoTotal}>Total a pagar</Text>
-              <Text style={estilos.valorCostoTotal}>1 crédito</Text>
+              <Text style={estilos.valorCostoTotal}>
+                {horas} {horas === 1 ? 'crédito' : 'créditos'}
+              </Text>
             </View>
 
             <Text style={estilos.avisoCreditos}>
@@ -107,24 +115,22 @@ export default function confirmareServicioScreen() {
             </Text>
           </View>
 
-          {/* Botones de Acción */}
           <View style={estilos.filaBotones}>
             <Button
               title="Cancelar"
               variant="secondary"
               style={estilos.botonCancelar}
+              onPress={() => router.back()}
             />
             <Button
               title="Enviar solicitud"
               icon={<Text style={estilos.iconoEnviar}>✈️</Text>}
               style={estilos.botonEnviar}
+              onPress={() => router.replace('/(tabs)/solicitudes')}
             />
           </View>
         </ScrollView>
       </View>
-
-      {/* Navegación inferior */}
-      <BottomNav role="participant" activeTab="Solicitudes" />
     </View>
   );
 }

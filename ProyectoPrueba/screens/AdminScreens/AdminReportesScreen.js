@@ -1,5 +1,3 @@
-//Screen reportes administrador
-
 import React from 'react';
 import {
   View,
@@ -8,13 +6,13 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Button from '../../components/Button';
-import BottomNav from '../../components/BottomNav';
 
-export default function AdminReportsScreen() {
+export default function AdminReportesScreen() {
   const chartData = [
     { label: 'Usuarios', value: 25, color: '#1D3B8B' },
     { label: 'Participantes', value: 18, color: '#10B981' },
@@ -63,49 +61,45 @@ export default function AdminReportsScreen() {
 
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Reportes"
         subtitle="Consulta y genera reportes del sistema"
-        showBack={true}
+        showBack={false}
         rightComponent={
-          <View style={globalStyles.adminProfilePill}>
+          <TouchableOpacity
+            style={globalStyles.adminProfilePill}
+            onPress={() => router.push('/(admin)/perfil')}
+          >
             <Text style={{ marginRight: 4 }}>👤</Text>
             <Text style={globalStyles.adminProfileText}>Administrador ▾</Text>
-          </View>
+          </TouchableOpacity>
         }
       />
 
-      {/* Contenido en ScrollView */}
       <View style={styles.body}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-          {/* Fila de 4 tarjetas estadísticas (KPIs) */}
           <View style={styles.statsRow}>
-            {/* 1. Usuarios */}
             <View style={[styles.statBox, { backgroundColor: '#E8EDF9' }]}>
               <Text style={styles.statIcon}>👥</Text>
               <Text style={styles.statNumber}>25</Text>
               <Text style={styles.statLabel}>Usuarios registrados</Text>
             </View>
 
-            {/* 2. Participantes */}
             <View style={[styles.statBox, { backgroundColor: '#E6F8F0' }]}>
               <Text style={styles.statIcon}>👤</Text>
               <Text style={styles.statNumber}>18</Text>
               <Text style={styles.statLabel}>Participantes activos</Text>
             </View>
 
-            {/* 3. Habilidades */}
             <View style={[styles.statBox, { backgroundColor: '#FEF6E6' }]}>
               <Text style={styles.statIcon}>🧑‍🚒</Text>
               <Text style={styles.statNumber}>42</Text>
               <Text style={styles.statLabel}>Habilidades registradas</Text>
             </View>
 
-            {/* 4. Solicitudes */}
             <View style={[styles.statBox, { backgroundColor: '#FDECF0' }]}>
               <Text style={styles.statIcon}>📄</Text>
               <Text style={styles.statNumber}>7</Text>
@@ -113,7 +107,6 @@ export default function AdminReportsScreen() {
             </View>
           </View>
 
-          {/* Tarjeta de Filtros */}
           <View style={styles.filterCard}>
             <View style={styles.sectionHeaderRow}>
               <Text style={styles.filterTitle}>▼ Filtros</Text>
@@ -146,13 +139,13 @@ export default function AdminReportsScreen() {
             </View>
 
             <Button
-              title="Generar reporte"
+              title="Generar y descargar reporte"
               icon={<Text style={styles.btnIcon}>🔍</Text>}
               style={styles.generateButton}
+              onPress={() => router.push('/descargar-reportes')}
             />
           </View>
 
-          {/* Tarjeta Resumen General con Gráfico de Barras */}
           <View style={styles.chartCard}>
             <View style={styles.chartHeader}>
               <Text style={styles.chartTitle}>Resumen general</Text>
@@ -161,7 +154,6 @@ export default function AdminReportsScreen() {
               </View>
             </View>
 
-            {/* Barras verticales */}
             <View style={styles.chartContainer}>
               {chartData.map((item, idx) => {
                 const maxVal = 50;
@@ -187,7 +179,6 @@ export default function AdminReportsScreen() {
             </View>
           </View>
 
-          {/* Sección Tipos de Reportes */}
           <View style={styles.reportTypesCard}>
             <Text style={styles.reportTypesHeader}>Tipos de reportes</Text>
 
@@ -196,6 +187,7 @@ export default function AdminReportsScreen() {
                 key={rt.id}
                 style={styles.reportTypeRow}
                 activeOpacity={0.7}
+                onPress={() => router.push('/descargar-reportes')}
               >
                 <View style={[styles.reportIconBox, { backgroundColor: rt.bg }]}>
                   <Text style={{ fontSize: 18 }}>{rt.icon}</Text>
@@ -212,9 +204,6 @@ export default function AdminReportsScreen() {
           </View>
         </ScrollView>
       </View>
-
-      {/* Navegación inferior Admin */}
-      <BottomNav role="admin" activeTab="Reportes" />
     </View>
   );
 }

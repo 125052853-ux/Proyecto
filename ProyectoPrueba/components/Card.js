@@ -1,10 +1,5 @@
-/**
- * components/Card.js
- * Tarjeta contenedor reutilizable con bordes redondeados y sombra
- */
-
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { globalStyles } from '../styles/globalStyles';
 
 export default function Card({ title, subtitle, children, style }) {

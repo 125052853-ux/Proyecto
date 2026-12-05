@@ -1,6 +1,4 @@
-//Screen de olvido su contraseña
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,17 +6,24 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../styles/globalStyles';
-import { colors, spacing, borderRadius, typography } from '../styles/theme';
+import { colors, spacing, typography } from '../styles/theme';
 import Input from '../components/Input';
 import Button from '../components/Button';
 
-export default function RecuperarContrasenaScreen() {
+export default function OlvidoContrasenaScreen() {
+  const [correo, setCorreo] = useState('');
+  const [enviado, setEnviado] = useState(false);
+
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Botón de volver y cabecera institucional */}
       <View style={estilos.barraSuperior}>
-        <TouchableOpacity style={estilos.botonVolver} activeOpacity={0.7}>
+        <TouchableOpacity
+          style={estilos.botonVolver}
+          activeOpacity={0.7}
+          onPress={() => router.back()}
+        >
           <Text style={estilos.flechaVolver}>←</Text>
         </TouchableOpacity>
         <View style={estilos.insigniaLogo}>
@@ -36,7 +41,6 @@ export default function RecuperarContrasenaScreen() {
         </Text>
       </View>
 
-      {/* Contenedor blanco con información y formulario */}
       <View style={globalStyles.bodyContainer}>
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -45,7 +49,6 @@ export default function RecuperarContrasenaScreen() {
           <Text style={estilos.titulo}>Restablecer contraseña</Text>
           <Text style={estilos.subtitulo}>Recupera el acceso a tu cuenta</Text>
 
-          {/* Ilustración de candado */}
           <View style={estilos.cajaIlustracion}>
             <View style={estilos.circuloCandado}>
               <Text style={estilos.iconoCandado}>🔒</Text>
@@ -57,24 +60,33 @@ export default function RecuperarContrasenaScreen() {
             </Text>
           </View>
 
-          {/* Campo de correo */}
           <Input
             label="Correo electrónico"
             placeholder="correo@ejemplo.com"
             keyboardType="email-address"
+            value={correo}
+            onChangeText={setCorreo}
           />
 
-          {/* Botón Enviar enlace */}
+          {enviado && (
+            <Text style={estilos.confirmacion}>
+              Enlace de recuperación enviado a {correo || 'tu correo'}.
+            </Text>
+          )}
+
           <Button
             title="Enviar enlace"
             icon={<Text style={estilos.iconoEnviar}>✈️</Text>}
             style={estilos.botonEnviar}
+            onPress={() => setEnviado(true)}
           />
 
-          {/* Volver a iniciar sesión */}
           <View style={estilos.filaPie}>
             <Text style={estilos.textoRecordado}>¿Ya la recordaste?</Text>
-            <TouchableOpacity activeOpacity={0.7}>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => router.replace('/')}
+            >
               <Text style={estilos.textoVolverLogin}>Volver a iniciar sesión</Text>
             </TouchableOpacity>
           </View>
@@ -110,6 +122,14 @@ const estilos = StyleSheet.create({
     backgroundColor: colors.white,
     borderWidth: 3,
     borderColor: colors.accentRed,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  circuloIconoReloj: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -170,6 +190,12 @@ const estilos = StyleSheet.create({
     color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 20,
+  },
+  confirmacion: {
+    color: colors.accentGreen,
+    fontSize: typography.fontSizes.xs,
+    fontWeight: typography.fontWeights.semiBold,
+    marginBottom: spacing.sm,
   },
   iconoEnviar: {
     fontSize: 16,

@@ -1,5 +1,3 @@
-//Screen de la pantalla de inicio del participante
-
 import React from 'react';
 import {
   View,
@@ -8,12 +6,12 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import CategoryIcon from '../../components/CategoryIcon';
-import BottomNav from '../../components/BottomNav';
 
-export default function InicioParticipanteScreen() {
+export default function ParticipanteInicioScreen() {
   const serviciosDisponibles = [
     {
       id: '1',
@@ -28,7 +26,7 @@ export default function InicioParticipanteScreen() {
       titulo: 'Diseño de logos',
       categoria: 'Diseño',
       descripcion: 'Creación de logos simples y profesionales.',
-      tipo: 'music', // esquema rosa
+      tipo: 'music',
       estado: 'Disponible',
     },
     {
@@ -43,85 +41,135 @@ export default function InicioParticipanteScreen() {
 
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado Superior */}
       <View style={estilos.encabezadoSuperior}>
         <View>
           <Text style={estilos.tituloSaludo}>Hola, Jorge</Text>
           <Text style={estilos.subtituloSaludo}>Bienvenido, participante</Text>
         </View>
 
-        <TouchableOpacity style={estilos.botonAvatarUsuario} activeOpacity={0.8}>
+        <TouchableOpacity
+          style={estilos.botonAvatarUsuario}
+          activeOpacity={0.8}
+          onPress={() => router.push('/(tabs)/perfil')}
+        >
           <Text style={{ fontSize: 20 }}>👤</Text>
         </TouchableOpacity>
       </View>
 
-      {/* Contenedor Principal */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Fila de 3 Métricas Rápidas */}
           <View style={estilos.filaMetricas}>
-            {/* 1. Mis habilidades */}
-            <View style={[estilos.tarjetaMetrica, { backgroundColor: '#E8EDF9' }]}>
+            <TouchableOpacity
+              style={[estilos.tarjetaMetrica, { backgroundColor: '#E8EDF9' }]}
+              activeOpacity={0.8}
+              onPress={() => router.push('/(tabs)/habilidades')}
+            >
               <Text style={estilos.iconoMetrica}>🧑‍🚒</Text>
               <Text style={estilos.numeroMetrica}>3</Text>
               <Text style={estilos.etiquetaMetrica}>Mis habilidades</Text>
-            </View>
+            </TouchableOpacity>
 
-            {/* 2. Servicios publicados */}
-            <View style={[estilos.tarjetaMetrica, { backgroundColor: '#E6F8F0' }]}>
+            <TouchableOpacity
+              style={[estilos.tarjetaMetrica, { backgroundColor: '#E6F8F0' }]}
+              activeOpacity={0.8}
+              onPress={() => router.push('/(tabs)/publicar')}
+            >
               <Text style={estilos.iconoMetrica}>📄</Text>
               <Text style={estilos.numeroMetrica}>2</Text>
               <Text style={estilos.etiquetaMetrica}>Servicios publicados</Text>
-            </View>
+            </TouchableOpacity>
 
-            {/* 3. Solicitudes pendientes */}
-            <View style={[estilos.tarjetaMetrica, { backgroundColor: '#FEF6E6' }]}>
+            <TouchableOpacity
+              style={[estilos.tarjetaMetrica, { backgroundColor: '#FEF6E6' }]}
+              activeOpacity={0.8}
+              onPress={() => router.push('/(tabs)/solicitudes')}
+            >
               <Text style={estilos.iconoMetrica}>🕒</Text>
               <Text style={estilos.numeroMetrica}>1</Text>
               <Text style={estilos.etiquetaMetrica}>Solicitudes pendientes</Text>
-            </View>
+            </TouchableOpacity>
           </View>
 
-          {/* Sección Servicios disponibles */}
+          <View style={estilos.filaAccesosRapidos}>
+            <TouchableOpacity
+              style={estilos.accesoRapido}
+              onPress={() => router.push('/cursos')}
+            >
+              <Text style={estilos.textoAccesoRapido}>🎓 Cursos</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={estilos.accesoRapido}
+              onPress={() => router.push('/intercambios')}
+            >
+              <Text style={estilos.textoAccesoRapido}>🔄 Intercambios</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={estilos.accesoRapido}
+              onPress={() => router.push('/mis-creditos')}
+            >
+              <Text style={estilos.textoAccesoRapido}>⏳ Créditos</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={estilos.accesoRapido}
+              onPress={() => router.push('/mis-favoritos')}
+            >
+              <Text style={estilos.textoAccesoRapido}>❤️ Favoritos</Text>
+            </TouchableOpacity>
+          </View>
+
           <View style={estilos.filaEncabezadoSeccion}>
             <Text style={estilos.tituloSeccion}>Servicios disponibles</Text>
-            <TouchableOpacity activeOpacity={0.7}>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => router.push('/pedir-servicio')}
+            >
               <Text style={estilos.enlaceVerTodos}>Ver todos</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Lista de Servicios */}
           {serviciosDisponibles.map((servicio) => (
-            <View key={servicio.id} style={estilos.tarjetaServicio}>
+            <TouchableOpacity
+              key={servicio.id}
+              style={estilos.tarjetaServicio}
+              activeOpacity={0.85}
+              onPress={() => router.push('/confirmar-servicio')}
+            >
               <CategoryIcon type={servicio.tipo} size={48} />
 
               <View style={estilos.infoServicio}>
                 <View style={estilos.filaTituloServicio}>
                   <Text style={estilos.tituloServicio}>{servicio.titulo}</Text>
                   <View style={estilos.insigniaDisponible}>
-                    <Text style={estilos.textoInsigniaDisponible}>{servicio.estado}</Text>
+                    <Text style={estilos.textoInsigniaDisponible}>
+                      {servicio.estado}
+                    </Text>
                   </View>
                 </View>
 
                 <Text style={estilos.categoriaServicio}>{servicio.categoria}</Text>
                 <Text style={estilos.descServicio}>{servicio.descripcion}</Text>
               </View>
-            </View>
+            </TouchableOpacity>
           ))}
 
-          {/* Sección Solicitudes pendientes */}
           <View style={[estilos.filaEncabezadoSeccion, { marginTop: spacing.md }]}>
             <Text style={estilos.tituloSeccion}>Solicitudes pendientes</Text>
-            <TouchableOpacity activeOpacity={0.7}>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => router.push('/(tabs)/solicitudes')}
+            >
               <Text style={estilos.enlaceVerTodos}>Ver todas</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Tarjeta de Solicitud pendiente */}
-          <TouchableOpacity style={estilos.tarjetaPendiente} activeOpacity={0.8}>
+          <TouchableOpacity
+            style={estilos.tarjetaPendiente}
+            activeOpacity={0.8}
+            onPress={() => router.push('/detalle-intercambio')}
+          >
             <View style={estilos.avatarPendiente}>
               <Text style={{ fontSize: 20 }}>👥</Text>
             </View>
@@ -142,9 +190,6 @@ export default function InicioParticipanteScreen() {
           </TouchableOpacity>
         </ScrollView>
       </View>
-
-      {/* Barra de Navegación Participante */}
-      <BottomNav role="participant" activeTab="Inicio" />
     </View>
   );
 }
@@ -191,7 +236,7 @@ const estilos = StyleSheet.create({
   filaMetricas: {
     flexDirection: 'row',
     gap: spacing.sm,
-    marginBottom: spacing.xl,
+    marginBottom: spacing.md,
   },
   tarjetaMetrica: {
     flex: 1,
@@ -215,6 +260,25 @@ const estilos = StyleSheet.create({
     color: colors.textSecondary,
     textAlign: 'center',
     marginTop: 2,
+  },
+  filaAccesosRapidos: {
+    flexDirection: 'row',
+    gap: spacing.xs,
+    marginBottom: spacing.lg,
+  },
+  accesoRapido: {
+    flex: 1,
+    backgroundColor: colors.white,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    borderRadius: borderRadius.md,
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  textoAccesoRapido: {
+    fontSize: 10,
+    fontWeight: typography.fontWeights.semiBold,
+    color: colors.primary,
   },
   filaEncabezadoSeccion: {
     flexDirection: 'row',
