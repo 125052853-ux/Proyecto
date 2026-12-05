@@ -1,13 +1,8 @@
-/**
- * components/Header.js
- * Encabezado reutilizable con fondo azul institucional, título,
- * subtítulo y botón de retroceso opcional.
- */
-
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../styles/globalStyles';
-import { colors, typography, spacing } from '../styles/theme';
+import { colors } from '../styles/theme';
 
 export default function Header({
   title,
@@ -16,16 +11,23 @@ export default function Header({
   onBack,
   rightComponent,
 }) {
+  const handleBack = () => {
+    if (onBack) {
+      onBack();
+    } else if (router.canGoBack()) {
+      router.back();
+    }
+  };
+
   return (
     <View style={globalStyles.topHeaderContainer}>
       <View style={globalStyles.headerLeftGroup}>
         {showBack && (
           <TouchableOpacity
             style={globalStyles.backButton}
-            onPress={onBack}
+            onPress={handleBack}
             activeOpacity={0.7}
           >
-            {/* Ícono de flecha izquierda simple */}
             <Text style={styles.backArrow}>←</Text>
           </TouchableOpacity>
         )}
@@ -37,9 +39,7 @@ export default function Header({
         </View>
       </View>
 
-      {rightComponent ? (
-        <View>{rightComponent}</View>
-      ) : null}
+      {rightComponent ? <View>{rightComponent}</View> : null}
     </View>
   );
 }

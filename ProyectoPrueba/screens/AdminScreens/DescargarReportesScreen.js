@@ -1,6 +1,4 @@
-//Screen de descargar reportes
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -12,25 +10,26 @@ import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Button from '../../components/Button';
-import BottomNav from '../../components/BottomNav';
 
 export default function DescargarReportesScreen() {
+  const [tipoSel, setTipoSel] = useState('usuarios');
+  const [formatoSel, setFormatoSel] = useState('pdf');
+
   const opcionesReporte = [
-    { id: 'usuarios', etiqueta: 'Reporte de usuarios', seleccionado: true },
-    { id: 'participantes', etiqueta: 'Reporte de participantes', seleccionado: false },
-    { id: 'habilidades', etiqueta: 'Reporte de habilidades', seleccionado: false },
-    { id: 'solicitudes', etiqueta: 'Reporte de solicitudes', seleccionado: false },
+    { id: 'usuarios', etiqueta: 'Reporte de usuarios' },
+    { id: 'participantes', etiqueta: 'Reporte de participantes' },
+    { id: 'habilidades', etiqueta: 'Reporte de habilidades' },
+    { id: 'solicitudes', etiqueta: 'Reporte de solicitudes' },
   ];
 
   const opcionesFormato = [
-    { id: 'pdf', etiqueta: 'PDF', seleccionado: true },
-    { id: 'excel', etiqueta: 'Excel', seleccionado: false },
-    { id: 'csv', etiqueta: 'CSV', seleccionado: false },
+    { id: 'pdf', etiqueta: 'PDF' },
+    { id: 'excel', etiqueta: 'Excel' },
+    { id: 'csv', etiqueta: 'CSV' },
   ];
 
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Descargar reportes"
         subtitle="Exporta la información del sistema"
@@ -43,69 +42,73 @@ export default function DescargarReportesScreen() {
         }
       />
 
-      {/* Contenido */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Tarjeta Selección Tipo de Reporte */}
           <View style={estilos.tarjeta}>
             <Text style={estilos.tituloSeccionTarjeta}>Tipo de reporte</Text>
 
-            {opcionesReporte.map((opcion) => (
-              <TouchableOpacity
-                key={opcion.id}
-                style={estilos.filaRadio}
-                activeOpacity={0.7}
-              >
-                <View
-                  style={[
-                    estilos.radioExterior,
-                    opcion.seleccionado && estilos.radioExteriorSeleccionado,
-                  ]}
+            {opcionesReporte.map((opcion) => {
+              const seleccionado = tipoSel === opcion.id;
+              return (
+                <TouchableOpacity
+                  key={opcion.id}
+                  style={estilos.filaRadio}
+                  activeOpacity={0.7}
+                  onPress={() => setTipoSel(opcion.id)}
                 >
-                  {opcion.seleccionado && <View style={estilos.radioInterior} />}
-                </View>
-                <Text
-                  style={[
-                    estilos.etiquetaRadio,
-                    opcion.seleccionado && estilos.etiquetaRadioSeleccionada,
-                  ]}
-                >
-                  {opcion.etiqueta}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <View
+                    style={[
+                      estilos.radioExterior,
+                      seleccionado && estilos.radioExteriorSeleccionado,
+                    ]}
+                  >
+                    {seleccionado && <View style={estilos.radioInterior} />}
+                  </View>
+                  <Text
+                    style={[
+                      estilos.etiquetaRadio,
+                      seleccionado && estilos.etiquetaRadioSeleccionada,
+                    ]}
+                  >
+                    {opcion.etiqueta}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
 
-          {/* Tarjeta Formato */}
           <View style={estilos.tarjeta}>
             <Text style={estilos.tituloSeccionTarjeta}>Formato</Text>
             <View style={estilos.filaPildorasFormato}>
-              {opcionesFormato.map((formato) => (
-                <TouchableOpacity
-                  key={formato.id}
-                  style={[
-                    estilos.pildoraFormato,
-                    formato.seleccionado && estilos.pildoraFormatoSeleccionada,
-                  ]}
-                  activeOpacity={0.7}
-                >
-                  <Text
+              {opcionesFormato.map((formato) => {
+                const seleccionado = formatoSel === formato.id;
+                return (
+                  <TouchableOpacity
+                    key={formato.id}
                     style={[
-                      estilos.textoPildoraFormato,
-                      formato.seleccionado && estilos.textoPildoraFormatoSeleccionada,
+                      estilos.pildoraFormato,
+                      seleccionado && estilos.pildoraFormatoSeleccionada,
                     ]}
+                    activeOpacity={0.7}
+                    onPress={() => setFormatoSel(formato.id)}
                   >
-                    {formato.etiqueta}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+                    <Text
+                      style={[
+                        estilos.textoPildoraFormato,
+                        seleccionado && estilos.textoPildoraFormatoSeleccionada,
+                      ]}
+                    >
+                      {formato.etiqueta}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
             </View>
           </View>
 
-          {/* Tarjeta Rango de Fechas */}
           <View style={estilos.tarjeta}>
             <Text style={estilos.tituloSeccionTarjeta}>Rango de fechas</Text>
             <View style={estilos.filaFechas}>
@@ -121,17 +124,14 @@ export default function DescargarReportesScreen() {
             </View>
           </View>
 
-          {/* Botón Descargar reporte */}
           <Button
             title="Descargar reporte"
             icon={<Text style={estilos.iconoBotonDescarga}>⬇</Text>}
             style={estilos.botonDescarga}
           />
 
-          {/* Sección Descargas Recientes */}
           <Text style={estilos.tituloRecientes}>Descargas recientes</Text>
 
-          {/* Item 1: PDF */}
           <View style={estilos.tarjetaItemReciente}>
             <View style={[estilos.cajaIconoArchivo, { backgroundColor: '#FDECF0' }]}>
               <Text style={{ fontSize: 18 }}>📄</Text>
@@ -145,7 +145,6 @@ export default function DescargarReportesScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Item 2: Excel */}
           <View style={estilos.tarjetaItemReciente}>
             <View style={[estilos.cajaIconoArchivo, { backgroundColor: '#E6F8F0' }]}>
               <Text style={{ fontSize: 18 }}>📗</Text>
@@ -160,9 +159,6 @@ export default function DescargarReportesScreen() {
           </View>
         </ScrollView>
       </View>
-
-      {/* Navegación inferior Admin */}
-      <BottomNav role="admin" activeTab="Reportes" />
     </View>
   );
 }

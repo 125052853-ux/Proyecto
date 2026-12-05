@@ -1,11 +1,11 @@
-//Temas de la aplicacion
+// Temas de la aplicacion
 
 export const colors = {
   // Primarios y fondo superior
   primary: '#1D3B8B',        // Azul corporativo principal
   primaryDark: '#12265B',    // Azul oscuro para barras superiores
   primaryLight: '#EBF0FF',   // Azul tenue para fondos de iconos
-  
+
   // Secundarios y acentos
   accentRed: '#E11D48',      // Rojo del logo y botón de cerrar sesión
   accentGreen: '#10B981',    // Verde para estado 'Activo' / 'Aceptar'
@@ -27,13 +27,13 @@ export const colors = {
   cardBackground: '#FFFFFF', // Blanco tarjetas
   border: '#E2E8F0',         // Bordes sutiles
   borderLight: '#F1F5F9',
-  
+
   // Textos
   textPrimary: '#0F172A',    // Texto oscuro títulos
   textSecondary: '#64748B',  // Texto secundario subtítulos y etiquetas
   textMuted: '#94A3B8',      // Placeholder y textos deshabilitados
   textWhite: '#FFFFFF',
-  
+
   // Estados y botones auxiliares
   danger: '#EF4444',
   dangerBg: '#FEE2E2',

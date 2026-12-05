@@ -1,6 +1,4 @@
-//Screen de registrar
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,15 +6,22 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../styles/globalStyles';
-import { colors, spacing, borderRadius, typography } from '../styles/theme';
+import { colors, spacing, typography } from '../styles/theme';
 import Input from '../components/Input';
 import Button from '../components/Button';
 
-export default function RegistroScreen() {
+export default function RegistrarScreen() {
+  const [nombre, setNombre] = useState('');
+  const [correo, setCorreo] = useState('');
+  const [telefono, setTelefono] = useState('');
+  const [contrasena, setContrasena] = useState('');
+  const [confirmar, setConfirmar] = useState('');
+  const [aceptoTerminos, setAceptoTerminos] = useState(false);
+
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Cabecera institucional con Logo */}
       <View style={estilos.cabecera}>
         <View style={estilos.insigniaLogo}>
           <View style={estilos.circuloIconoReloj}>
@@ -29,7 +34,6 @@ export default function RegistroScreen() {
         </Text>
       </View>
 
-      {/* Formulario de registro en contenedor blanco */}
       <View style={globalStyles.bodyContainer}>
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -40,63 +44,69 @@ export default function RegistroScreen() {
             Regístrate para empezar a intercambiar
           </Text>
 
-          {/* Nombre completo */}
           <Input
             label="Nombre completo"
             placeholder="Nombre completo"
             icon={<Text style={estilos.icono}>👤</Text>}
+            value={nombre}
+            onChangeText={setNombre}
           />
 
-          {/* Correo electrónico */}
           <Input
             label="Correo electrónico"
             placeholder="correo@ejemplo.com"
             icon={<Text style={estilos.icono}>✉️</Text>}
             keyboardType="email-address"
+            value={correo}
+            onChangeText={setCorreo}
           />
 
-          {/* Teléfono */}
           <Input
             label="Teléfono"
             placeholder="+52 000 000 0000"
             icon={<Text style={estilos.icono}>📞</Text>}
             keyboardType="phone-pad"
+            value={telefono}
+            onChangeText={setTelefono}
           />
 
-          {/* Contraseña */}
           <Input
             label="Contraseña"
             placeholder="Mínimo 8 caracteres"
             icon={<Text style={estilos.icono}>🔒</Text>}
             secureTextEntry={true}
+            value={contrasena}
+            onChangeText={setContrasena}
           />
 
-          {/* Confirmar contraseña */}
           <Input
             label="Confirmar contraseña"
             placeholder="Repite tu contraseña"
             icon={<Text style={estilos.icono}>🔒</Text>}
             secureTextEntry={true}
+            value={confirmar}
+            onChangeText={setConfirmar}
           />
 
-          {/* Checkbox Acepto términos */}
-          <View style={estilos.filaTerminos}>
-            <View style={estilos.casillaVerificacion} />
-            <Text style={estilos.textoTerminos}>
-              Acepto los términos y condiciones
-            </Text>
-          </View>
+          <TouchableOpacity
+            style={estilos.filaTerminos}
+            activeOpacity={0.7}
+            onPress={() => setAceptoTerminos(!aceptoTerminos)}
+          >
+          </TouchableOpacity>
 
-          {/* Botón Crear cuenta */}
           <Button
             title="Crear cuenta"
             style={estilos.botonEnviar}
+            onPress={() => router.replace('/')}
           />
 
-          {/* Ya tienes cuenta */}
           <View style={estilos.filaPie}>
             <Text style={estilos.textoTieneCuenta}>¿Ya tienes cuenta?</Text>
-            <TouchableOpacity activeOpacity={0.7}>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => router.replace('/')}
+            >
               <Text style={estilos.enlaceIniciarSesion}>Iniciar sesión</Text>
             </TouchableOpacity>
           </View>
@@ -174,6 +184,17 @@ const estilos = StyleSheet.create({
     borderColor: colors.border,
     marginRight: 8,
     backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  casillaMarcada: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+  },
+  check: {
+    color: colors.white,
+    fontSize: 11,
+    fontWeight: 'bold',
   },
   textoTerminos: {
     fontSize: typography.fontSizes.xs,

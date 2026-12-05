@@ -1,6 +1,4 @@
-//Screen para gestionar solicitudes
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,13 +6,15 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import CategoryIcon from '../../components/CategoryIcon';
-import BottomNav from '../../components/BottomNav';
 
 export default function GestionarSolicitudesScreen() {
+  const [pestana, setPestana] = useState('recibidas');
+
   const solicitudesRecibidas = [
     {
       id: '1',
@@ -59,121 +59,166 @@ export default function GestionarSolicitudesScreen() {
 
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Gestionar solicitudes"
         subtitle="Revisa el estado de tus solicitudes"
-        showBack={true}
+        showBack={false}
       />
 
-      {/* Contenido */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Segmented Switch Tabs */}
           <View style={estilos.contenedorCambioPestana}>
-            <TouchableOpacity style={estilos.botonPestanaInactiva} activeOpacity={0.7}>
-              <Text style={estilos.textoBotonPestanaInactiva}>Enviadas</Text>
+            <TouchableOpacity
+              style={
+                pestana === 'enviadas'
+                  ? estilos.botonPestanaActiva
+                  : estilos.botonPestanaInactiva
+              }
+              activeOpacity={0.7}
+              onPress={() => setPestana('enviadas')}
+            >
+              <Text
+                style={
+                  pestana === 'enviadas'
+                    ? estilos.textoBotonPestanaActiva
+                    : estilos.textoBotonPestanaInactiva
+                }
+              >
+                Enviadas
+              </Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={estilos.botonPestanaActiva} activeOpacity={0.7}>
-              <Text style={estilos.textoBotonPestanaActiva}>Recibidas</Text>
+            <TouchableOpacity
+              style={
+                pestana === 'recibidas'
+                  ? estilos.botonPestanaActiva
+                  : estilos.botonPestanaInactiva
+              }
+              activeOpacity={0.7}
+              onPress={() => setPestana('recibidas')}
+            >
+              <Text
+                style={
+                  pestana === 'recibidas'
+                    ? estilos.textoBotonPestanaActiva
+                    : estilos.textoBotonPestanaInactiva
+                }
+              >
+                Recibidas
+              </Text>
             </TouchableOpacity>
           </View>
 
-          {/* Sección Solicitudes Recibidas */}
-          <Text style={estilos.tituloSeccion}>Solicitudes recibidas</Text>
+          {pestana === 'recibidas' && (
+            <>
+              <Text style={estilos.tituloSeccion}>Solicitudes recibidas</Text>
 
-          {solicitudesRecibidas.map((solicitud) => (
-            <View key={solicitud.id} style={estilos.tarjeta}>
-              <View style={estilos.filaEncabezadoTarjeta}>
-                <CategoryIcon type={solicitud.tipo} size={44} />
-                <View style={estilos.grupoInfoEncabezado}>
-                  <View style={estilos.filaTituloEstado}>
-                    <Text style={estilos.tituloSolicitud}>{solicitud.titulo}</Text>
-                    <View style={estilos.insigniaPendiente}>
-                      <Text style={estilos.textoInsigniaPendiente}>{solicitud.estado}</Text>
+              {solicitudesRecibidas.map((solicitud) => (
+                <View key={solicitud.id} style={estilos.tarjeta}>
+                  <View style={estilos.filaEncabezadoTarjeta}>
+                    <CategoryIcon type={solicitud.tipo} size={44} />
+                    <View style={estilos.grupoInfoEncabezado}>
+                      <View style={estilos.filaTituloEstado}>
+                        <Text style={estilos.tituloSolicitud}>{solicitud.titulo}</Text>
+                        <View style={estilos.insigniaPendiente}>
+                          <Text style={estilos.textoInsigniaPendiente}>
+                            {solicitud.estado}
+                          </Text>
+                        </View>
+                      </View>
+
+                      <View style={estilos.filaRemitente}>
+                        <Text style={{ fontSize: 12, marginRight: 4 }}>👤</Text>
+                        <Text style={estilos.nombreRemitente}>
+                          {solicitud.remitente}
+                        </Text>
+                      </View>
                     </View>
                   </View>
 
-                  <View style={estilos.filaRemitente}>
-                    <Text style={{ fontSize: 12, marginRight: 4 }}>👤</Text>
-                    <Text style={estilos.nombreRemitente}>{solicitud.remitente}</Text>
-                  </View>
-                </View>
-              </View>
+                  <Text style={estilos.textoMensaje}>{solicitud.mensaje}</Text>
 
-              <Text style={estilos.textoMensaje}>{solicitud.mensaje}</Text>
-
-              {/* Botones Aceptar y Rechazar */}
-              <View style={estilos.filaBotonesAccion}>
-                <TouchableOpacity style={estilos.botonAceptar} activeOpacity={0.8}>
-                  <Text style={estilos.textoBotonAceptar}>Aceptar</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={estilos.botonRechazar} activeOpacity={0.8}>
-                  <Text style={estilos.textoBotonRechazar}>Rechazar</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          ))}
-
-          {/* Sección Solicitudes Enviadas */}
-          <Text style={[estilos.tituloSeccion, { marginTop: spacing.md }]}>
-            Solicitudes enviadas
-          </Text>
-
-          {solicitudesEnviadas.map((solicitud) => (
-            <View key={solicitud.id} style={estilos.tarjeta}>
-              <View style={estilos.filaEncabezadoTarjeta}>
-                <CategoryIcon type={solicitud.tipo} size={44} />
-                <View style={estilos.grupoInfoEncabezado}>
-                  <View style={estilos.filaTituloEstado}>
-                    <Text style={estilos.tituloSolicitud}>{solicitud.titulo}</Text>
-                    <View
-                      style={[
-                        estilos.pildoraEstado,
-                        solicitud.tipoEstado === 'active' && estilos.pildoraEstadoAceptada,
-                        solicitud.tipoEstado === 'inactive' && estilos.pildoraEstadoRechazada,
-                        solicitud.tipoEstado === 'pending' && estilos.pildoraEstadoPendiente,
-                      ]}
+                  <View style={estilos.filaBotonesAccion}>
+                    <TouchableOpacity
+                      style={estilos.botonAceptar}
+                      activeOpacity={0.8}
+                      onPress={() => router.push('/detalle-intercambio')}
                     >
-                      <Text
-                        style={[
-                          estilos.textoPildoraEstado,
-                          solicitud.tipoEstado === 'active' && estilos.textoEstadoAceptada,
-                          solicitud.tipoEstado === 'inactive' && estilos.textoEstadoRechazada,
-                          solicitud.tipoEstado === 'pending' && estilos.textoEstadoPendiente,
-                        ]}
-                      >
-                        {solicitud.estado}
-                      </Text>
+                      <Text style={estilos.textoBotonAceptar}>Aceptar</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity style={estilos.botonRechazar} activeOpacity={0.8}>
+                      <Text style={estilos.textoBotonRechazar}>Rechazar</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              ))}
+            </>
+          )}
+
+          {pestana === 'enviadas' && (
+            <>
+              <Text style={estilos.tituloSeccion}>Solicitudes enviadas</Text>
+
+              {solicitudesEnviadas.map((solicitud) => (
+                <View key={solicitud.id} style={estilos.tarjeta}>
+                  <View style={estilos.filaEncabezadoTarjeta}>
+                    <CategoryIcon type={solicitud.tipo} size={44} />
+                    <View style={estilos.grupoInfoEncabezado}>
+                      <View style={estilos.filaTituloEstado}>
+                        <Text style={estilos.tituloSolicitud}>{solicitud.titulo}</Text>
+                        <View
+                          style={[
+                            estilos.pildoraEstado,
+                            solicitud.tipoEstado === 'active' &&
+                              estilos.pildoraEstadoAceptada,
+                            solicitud.tipoEstado === 'inactive' &&
+                              estilos.pildoraEstadoRechazada,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              estilos.textoPildoraEstado,
+                              solicitud.tipoEstado === 'active' &&
+                                estilos.textoEstadoAceptada,
+                              solicitud.tipoEstado === 'inactive' &&
+                                estilos.textoEstadoRechazada,
+                            ]}
+                          >
+                            {solicitud.estado}
+                          </Text>
+                        </View>
+                      </View>
+
+                      <View style={estilos.filaRemitente}>
+                        <Text style={{ fontSize: 12, marginRight: 4 }}>👤</Text>
+                        <Text style={estilos.nombreRemitente}>
+                          {solicitud.destinatario}
+                        </Text>
+                        <Text style={estilos.metaFecha}> 📅 {solicitud.fecha}</Text>
+                      </View>
                     </View>
                   </View>
 
-                  <View style={estilos.filaRemitente}>
-                    <Text style={{ fontSize: 12, marginRight: 4 }}>👤</Text>
-                    <Text style={estilos.nombreRemitente}>{solicitud.destinatario}</Text>
-                    <Text style={estilos.metaFecha}> 📅 {solicitud.fecha}</Text>
+                  <View style={estilos.filaNotaPie}>
+                    <Text style={estilos.textoNota}>{solicitud.nota}</Text>
+                    <TouchableOpacity
+                      style={estilos.botonDetalles}
+                      activeOpacity={0.8}
+                      onPress={() => router.push('/detalle-intercambio')}
+                    >
+                      <Text style={estilos.textoBotonDetalles}>Ver detalles</Text>
+                    </TouchableOpacity>
                   </View>
                 </View>
-              </View>
-
-              <View style={estilos.filaNotaPie}>
-                <Text style={estilos.textoNota}>{solicitud.nota}</Text>
-                <TouchableOpacity style={estilos.botonDetalles} activeOpacity={0.8}>
-                  <Text style={estilos.textoBotonDetalles}>Ver detalles</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          ))}
+              ))}
+            </>
+          )}
         </ScrollView>
       </View>
-
-      {/* Navegación inferior */}
-      <BottomNav role="participant" activeTab="Solicitudes" />
     </View>
   );
 }
@@ -329,12 +374,6 @@ const estilos = StyleSheet.create({
   },
   textoEstadoRechazada: {
     color: '#B91C1C',
-  },
-  pildoraEstadoPendiente: {
-    backgroundColor: '#FEF3C7',
-  },
-  textoEstadoPendiente: {
-    color: '#92400E',
   },
   textoPildoraEstado: {
     fontSize: 10,

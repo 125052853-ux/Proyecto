@@ -11,7 +11,7 @@ import { colors, spacing, borderRadius, typography } from '../styles/theme';
 export default function Button({
   title,
   onPress,
-  variant = 'primary', // 'primary' | 'secondary' | 'danger' | 'destructive' | 'outline'
+  variant = 'primary',
   icon,
   style,
   textStyle,

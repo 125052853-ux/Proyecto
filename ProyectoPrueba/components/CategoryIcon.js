@@ -1,8 +1,3 @@
-/**
- * components/CategoryIcon.js
- * Cuadrado redondeado de color pastel con icono representativo de categoría
- */
-
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { borderRadius } from '../styles/theme';

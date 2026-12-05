@@ -1,12 +1,7 @@
-/**
- * components/Badge.js
- * Insignia de estado o rol con colores estandarizados
- */
-
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { globalStyles } from '../styles/globalStyles';
-import { colors, borderRadius, typography } from '../styles/theme';
+import { colors } from '../styles/theme';
 
 export default function Badge({ label, type = 'default', showDot = false }) {
   const getBadgeStyle = () => {
@@ -60,9 +55,7 @@ export default function Badge({ label, type = 'default', showDot = false }) {
 
   return (
     <View style={[globalStyles.badge, getBadgeStyle(), styles.container]}>
-      {showDot && (
-        <View style={[styles.dot, { backgroundColor: getDotColor() }]} />
-      )}
+      {showDot && <View style={[styles.dot, { backgroundColor: getDotColor() }]} />}
       <Text style={[globalStyles.badgeText, getTextStyle()]}>{label}</Text>
     </View>
   );

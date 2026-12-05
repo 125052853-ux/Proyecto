@@ -1,6 +1,4 @@
-//Screen para pedir un servicio
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,19 +7,22 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import CategoryIcon from '../../components/CategoryIcon';
-import BottomNav from '../../components/BottomNav';
 
-export default function SolicitarServiciosScreen() {
+export default function PedirServicioScreen() {
+  const [busqueda, setBusqueda] = useState('');
+  const [catSel, setCatSel] = useState('Todas');
+
   const chipsCategorias = [
-    { id: 'all', etiqueta: 'Todas', seleccionado: true },
-    { id: 'tech', etiqueta: 'Tecnología', seleccionado: false },
-    { id: 'design', etiqueta: 'Diseño', seleccionado: false },
-    { id: 'lang', etiqueta: 'Idiomas', seleccionado: false },
-    { id: 'school', etiqueta: 'Apoyo escolar', seleccionado: false },
+    { id: 'all', etiqueta: 'Todas' },
+    { id: 'tech', etiqueta: 'Tecnología' },
+    { id: 'design', etiqueta: 'Diseño' },
+    { id: 'lang', etiqueta: 'Idiomas' },
+    { id: 'school', etiqueta: 'Apoyo escolar' },
   ];
 
   const servicios = [
@@ -67,61 +68,70 @@ export default function SolicitarServiciosScreen() {
     },
   ];
 
+  const filtrados = servicios.filter((s) => {
+    const okCat = catSel === 'Todas' || s.categoria === catSel;
+    const okText =
+      s.titulo.toLowerCase().includes(busqueda.toLowerCase()) ||
+      s.descripcion.toLowerCase().includes(busqueda.toLowerCase());
+    return okCat && okText;
+  });
+
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Solicitar servicios"
         subtitle="Encuentra habilidades que te interesan"
         showBack={true}
       />
 
-      {/* Contenido */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Barra de Búsqueda */}
           <View style={estilos.barraBusqueda}>
             <Text style={estilos.iconoBusqueda}>🔍</Text>
             <TextInput
               style={estilos.inputBusqueda}
               placeholder="Buscar servicios..."
               placeholderTextColor={colors.textMuted}
+              value={busqueda}
+              onChangeText={setBusqueda}
             />
           </View>
 
-          {/* Categoría Chips */}
           <Text style={estilos.encabezadoSeccion}>Categoría</Text>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={estilos.scrollChips}
           >
-            {chipsCategorias.map((chip) => (
-              <TouchableOpacity
-                key={chip.id}
-                style={[
-                  estilos.chip,
-                  chip.seleccionado && estilos.chipSeleccionado,
-                ]}
-                activeOpacity={0.7}
-              >
-                <Text
+            {chipsCategorias.map((chip) => {
+              const seleccionado = catSel === chip.etiqueta;
+              return (
+                <TouchableOpacity
+                  key={chip.id}
                   style={[
-                    estilos.textoChip,
-                    chip.seleccionado && estilos.textoChipSeleccionado,
+                    estilos.chip,
+                    seleccionado && estilos.chipSeleccionado,
                   ]}
+                  activeOpacity={0.7}
+                  onPress={() => setCatSel(chip.etiqueta)}
                 >
-                  {chip.etiqueta}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <Text
+                    style={[
+                      estilos.textoChip,
+                      seleccionado && estilos.textoChipSeleccionado,
+                    ]}
+                  >
+                    {chip.etiqueta}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </ScrollView>
 
-          {/* Tarjetas de Servicios */}
-          {servicios.map((servicio) => (
+          {filtrados.map((servicio) => (
             <View key={servicio.id} style={estilos.tarjetaServicio}>
               <View style={estilos.filaEncabezadoTarjeta}>
                 <CategoryIcon type={servicio.tipo} size={48} />
@@ -155,7 +165,11 @@ export default function SolicitarServiciosScreen() {
                   <Text style={estilos.nombreAutor}>{servicio.autor}</Text>
                 </View>
 
-                <TouchableOpacity style={estilos.botonSolicitar} activeOpacity={0.8}>
+                <TouchableOpacity
+                  style={estilos.botonSolicitar}
+                  activeOpacity={0.8}
+                  onPress={() => router.push('/confirmar-servicio')}
+                >
                   <Text style={estilos.textoBotonSolicitar}>Solicitar</Text>
                 </TouchableOpacity>
               </View>
@@ -163,9 +177,6 @@ export default function SolicitarServiciosScreen() {
           ))}
         </ScrollView>
       </View>
-
-      {/* Navegación inferior Participante */}
-      <BottomNav role="participant" activeTab="Solicitudes" />
     </View>
   );
 }

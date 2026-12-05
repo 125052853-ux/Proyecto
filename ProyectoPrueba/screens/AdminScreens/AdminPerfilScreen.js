@@ -1,5 +1,3 @@
-//Screen de perfil del administrador
-
 import React from 'react';
 import {
   View,
@@ -8,29 +6,26 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Button from '../../components/Button';
-import BottomNav from '../../components/BottomNav';
 
-export default function AdminProfileScreen() {
+export default function AdminPerfilScreen() {
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Mi perfil"
         subtitle="Información de la cuenta"
-        showBack={true}
+        showBack={false}
       />
 
-      {/* Contenido en ScrollView */}
       <View style={styles.body}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-          {/* Tarjeta Superior con Avatar y Rol */}
           <View style={styles.profileSummaryCard}>
             <View style={styles.avatarWrapper}>
               <View style={styles.avatarCircle}>
@@ -55,7 +50,6 @@ export default function AdminProfileScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Tarjeta Información Personal */}
           <View style={styles.sectionCard}>
             <View style={styles.sectionTitleRow}>
               <View style={styles.titleWithIcon}>
@@ -83,7 +77,30 @@ export default function AdminProfileScreen() {
             </View>
           </View>
 
-          {/* Tarjeta Seguridad */}
+          <View style={styles.sectionCard}>
+            <View style={styles.titleWithIcon}>
+              <Text style={styles.sectionIcon}>🛡️</Text>
+              <Text style={styles.sectionTitle}>Administración Root</Text>
+            </View>
+
+            <TouchableOpacity
+              style={styles.menuRow}
+              activeOpacity={0.7}
+              onPress={() => router.push('/(root)')}
+            >
+              <View style={[styles.menuIconBox, { backgroundColor: '#E8EDF9' }]}>
+                <Text style={{ fontSize: 16 }}>👑</Text>
+              </View>
+              <View style={styles.menuTextGroup}>
+                <Text style={styles.menuTitle}>Gestión de administradores</Text>
+                <Text style={styles.menuSubtitle}>
+                  Controla roles, permisos y accesos root
+                </Text>
+              </View>
+              <Text style={styles.chevron}>›</Text>
+            </TouchableOpacity>
+          </View>
+
           <View style={styles.sectionCard}>
             <View style={styles.titleWithIcon}>
               <Text style={styles.sectionIcon}>🔒</Text>
@@ -108,7 +125,7 @@ export default function AdminProfileScreen() {
                 <Text style={{ fontSize: 16 }}>🛡️</Text>
               </View>
               <View style={styles.menuTextGroup}>
-                <Text style={styles.menuTitle}>Verificación en dos pasos</Text>
+                <Text style={styles.menuTitle}>Verificación en dos pasos "revisar"</Text>
                 <Text style={styles.menuSubtitle}>
                   Añade una capa extra de seguridad
                 </Text>
@@ -117,7 +134,6 @@ export default function AdminProfileScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Tarjeta Preferencias */}
           <View style={styles.sectionCard}>
             <View style={styles.titleWithIcon}>
               <Text style={styles.sectionIcon}>⚙️</Text>
@@ -143,26 +159,21 @@ export default function AdminProfileScreen() {
               </View>
               <View style={styles.menuTextGroup}>
                 <Text style={styles.menuTitle}>Tema de la aplicación</Text>
-                <Text style={styles.menuSubtitle}>
-                  Claro / Oscuro / Sistema
-                </Text>
+                <Text style={styles.menuSubtitle}>Claro / Oscuro / Sistema</Text>
               </View>
               <Text style={styles.chevron}>›</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Botón Cerrar Sesión */}
           <Button
             title="Cerrar sesión"
             variant="destructive"
             icon={<Text style={{ color: colors.white, marginRight: 6 }}>🚪</Text>}
             style={styles.logoutBtn}
+            onPress={() => router.replace('/')}
           />
         </ScrollView>
       </View>
-
-      {/* Navegación inferior Admin */}
-      <BottomNav role="admin" activeTab="Reportes" />
     </View>
   );
 }

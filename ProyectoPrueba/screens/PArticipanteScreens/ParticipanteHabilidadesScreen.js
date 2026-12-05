@@ -1,6 +1,4 @@
-//Screen de habilidades del participante
-
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,15 +6,15 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
 import Button from '../../components/Button';
 import CategoryIcon from '../../components/CategoryIcon';
-import BottomNav from '../../components/BottomNav';
 
-export default function MisHabilidadesParticipanteScreen() {
-  const habilidades = [
+export default function ParticipanteHabilidadesScreen() {
+  const [habilidades, setHabilidades] = useState([
     {
       id: '1',
       titulo: 'Programación en Python',
@@ -44,31 +42,28 @@ export default function MisHabilidadesParticipanteScreen() {
       fondoEtiqueta: '#DCFCE7',
       colorEtiqueta: '#166534',
     },
-  ];
+  ]);
 
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Mis habilidades"
         subtitle="Gestiona tus habilidades"
-        showBack={true}
+        showBack={false}
       />
 
-      {/* Contenido */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Botón Agregar Habilidad */}
           <Button
             title="Agregar habilidad"
             icon={<Text style={estilos.iconoMasBoton}>＋</Text>}
             style={estilos.botonAgregar}
+            onPress={() => router.push('/agregar-habilidad')}
           />
 
-          {/* Tarjetas de Habilidades */}
           {habilidades.map((habilidad) => (
             <View key={habilidad.id} style={estilos.tarjetaHabilidad}>
               <CategoryIcon type={habilidad.tipo} size={50} />
@@ -77,10 +72,18 @@ export default function MisHabilidadesParticipanteScreen() {
                 <View style={estilos.filaAccionesTitulo}>
                   <Text style={estilos.tituloHabilidad}>{habilidad.titulo}</Text>
                   <View style={estilos.grupoAcciones}>
-                    <TouchableOpacity style={estilos.botonIconoAccion}>
+                    <TouchableOpacity
+                      style={estilos.botonIconoAccion}
+                      onPress={() => router.push('/agregar-habilidad')}
+                    >
                       <Text style={estilos.iconoEditar}>✏️</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={estilos.botonIconoAccion}>
+                    <TouchableOpacity
+                      style={estilos.botonIconoAccion}
+                      onPress={() =>
+                        setHabilidades(habilidades.filter((h) => h.id !== habilidad.id))
+                      }
+                    >
                       <Text style={estilos.iconoEliminar}>🗑️</Text>
                     </TouchableOpacity>
                   </View>
@@ -108,9 +111,6 @@ export default function MisHabilidadesParticipanteScreen() {
           ))}
         </ScrollView>
       </View>
-
-      {/* Navegación inferior Participante */}
-      <BottomNav role="participant" activeTab="MisHabilidades" />
     </View>
   );
 }

@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   View,
@@ -9,11 +8,9 @@ import {
   TouchableOpacity,
   StatusBar,
 } from 'react-native';
-
+import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-
 import Header from '../../components/Header';
-import BottomNav from '../../components/BottomNav';
 import { colors } from '../../styles/theme';
 
 const intercambiosIniciales = [
@@ -91,40 +88,25 @@ const pestañas = [
 ];
 
 export default function IntercambiosScreen() {
-
   const [filtro, setFiltro] = useState('En curso');
-
-  const [intercambios, setIntercambios] = useState(
-    intercambiosIniciales
-  );
+  const [intercambios, setIntercambios] = useState(intercambiosIniciales);
 
   const filtrarIntercambios = () => {
-
     if (filtro === 'En curso') {
       return intercambios.filter(
-        (item) =>
-          item.estado === 'En curso' ||
-          item.estado === 'Por confirmar'
+        (item) => item.estado === 'En curso' || item.estado === 'Por confirmar'
       );
     }
-
     if (filtro === 'Completados') {
-      return intercambios.filter(
-        (item) => item.estado === 'Completado'
-      );
+      return intercambios.filter((item) => item.estado === 'Completado');
     }
-
-    return intercambios.filter(
-      (item) => item.estado === 'Cancelado'
-    );
+    return intercambios.filter((item) => item.estado === 'Cancelado');
   };
 
   const marcarCompletado = (id) => {
     setIntercambios((anterior) =>
       anterior.map((item) =>
-        item.id === id
-          ? { ...item, estado: 'Completado' }
-          : item
+        item.id === id ? { ...item, estado: 'Completado' } : item
       )
     );
   };
@@ -132,9 +114,7 @@ export default function IntercambiosScreen() {
   const cancelarIntercambio = (id) => {
     setIntercambios((anterior) =>
       anterior.map((item) =>
-        item.id === id
-          ? { ...item, estado: 'Cancelado' }
-          : item
+        item.id === id ? { ...item, estado: 'Cancelado' } : item
       )
     );
   };
@@ -142,80 +122,37 @@ export default function IntercambiosScreen() {
   const resultados = filtrarIntercambios();
 
   const renderTarjeta = (item) => {
-
     const enCurso = item.estado === 'En curso';
     const porConfirmar = item.estado === 'Por confirmar';
     const completado = item.estado === 'Completado';
 
     return (
       <View style={styles.exchangeCard} key={item.id}>
-
-        {/* INFORMACIÓN PRINCIPAL */}
         <View style={styles.cardHeader}>
-
-          <View
-            style={[
-              styles.categoryIcon,
-              { backgroundColor: item.fondo },
-            ]}
-          >
-            <Ionicons
-              name={item.icono}
-              size={19}
-              color={item.color}
-            />
+          <View style={[styles.categoryIcon, { backgroundColor: item.fondo }]}>
+            <Ionicons name={item.icono} size={19} color={item.color} />
           </View>
 
           <View style={styles.cardInfo}>
-
-            <Text style={styles.serviceName}>
-              {item.nombre}
-            </Text>
+            <Text style={styles.serviceName}>{item.nombre}</Text>
 
             <View style={styles.personRow}>
-
               <View style={styles.personIcon}>
-                <Ionicons
-                  name="person"
-                  size={11}
-                  color={colors.primary}
-                />
+                <Ionicons name="person" size={11} color={colors.primary} />
               </View>
 
-              <Text style={styles.personName}>
-                {item.persona}
-              </Text>
+              <Text style={styles.personName}>{item.persona}</Text>
 
               <View style={styles.typeBadge}>
-                <Text style={styles.typeText}>
-                  {item.tipo}
-                </Text>
+                <Text style={styles.typeText}>{item.tipo}</Text>
               </View>
-
             </View>
 
             <View style={styles.detailsRow}>
-
-              <Ionicons
-                name="calendar-outline"
-                size={12}
-                color="#64748B"
-              />
-
-              <Text style={styles.detailText}>
-                {item.fecha}
-              </Text>
-
-              <Ionicons
-                name="time-outline"
-                size={12}
-                color="#64748B"
-              />
-
-              <Text style={styles.detailText}>
-                {item.horas}
-              </Text>
-
+              <Ionicons name="calendar-outline" size={12} color="#64748B" />
+              <Text style={styles.detailText}>{item.fecha}</Text>
+              <Ionicons name="time-outline" size={12} color="#64748B" />
+              <Text style={styles.detailText}>{item.horas}</Text>
               <Text
                 style={[
                   styles.creditsText,
@@ -226,12 +163,9 @@ export default function IntercambiosScreen() {
               >
                 · {item.creditos}
               </Text>
-
             </View>
-
           </View>
 
-          {/* ESTADO */}
           <View
             style={[
               styles.statusBadge,
@@ -253,12 +187,9 @@ export default function IntercambiosScreen() {
               {item.estado}
             </Text>
           </View>
-
         </View>
 
-        {/* BOTONES */}
         <View style={styles.cardActions}>
-
           {porConfirmar ? (
             <>
               <TouchableOpacity
@@ -266,38 +197,33 @@ export default function IntercambiosScreen() {
                 onPress={() => cancelarIntercambio(item.id)}
                 activeOpacity={0.8}
               >
-                <Text style={styles.cancelText}>
-                  Cancelar
-                </Text>
+                <Text style={styles.cancelText}>Cancelar</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
                 style={styles.detailsButton}
                 activeOpacity={0.8}
+                onPress={() => router.push('/detalle-intercambio')}
               >
-                <Text style={styles.detailsText}>
-                  Ver detalles
-                </Text>
+                <Text style={styles.detailsText}>Ver detalles</Text>
               </TouchableOpacity>
             </>
           ) : completado || item.estado === 'Cancelado' ? (
             <TouchableOpacity
               style={styles.detailsButton}
               activeOpacity={0.8}
+              onPress={() => router.push('/detalle-intercambio')}
             >
-              <Text style={styles.detailsText}>
-                Ver detalles
-              </Text>
+              <Text style={styles.detailsText}>Ver detalles</Text>
             </TouchableOpacity>
           ) : (
             <>
               <TouchableOpacity
                 style={styles.detailsButton}
                 activeOpacity={0.8}
+                onPress={() => router.push('/detalle-intercambio')}
               >
-                <Text style={styles.detailsText}>
-                  Ver detalles
-                </Text>
+                <Text style={styles.detailsText}>Ver detalles</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -305,117 +231,68 @@ export default function IntercambiosScreen() {
                 onPress={() => marcarCompletado(item.id)}
                 activeOpacity={0.8}
               >
-                <Ionicons
-                  name="checkmark"
-                  size={14}
-                  color="#FFFFFF"
-                />
-
-                <Text style={styles.completeText}>
-                  Marcar completado
-                </Text>
+                <Ionicons name="checkmark" size={14} color="#FFFFFF" />
+                <Text style={styles.completeText}>Marcar completado</Text>
               </TouchableOpacity>
             </>
           )}
-
         </View>
-
       </View>
     );
   };
 
   return (
     <SafeAreaView style={styles.container}>
+      <StatusBar backgroundColor={colors.primary} barStyle="light-content" />
 
-      <StatusBar
-        backgroundColor={colors.primary}
-        barStyle="light-content"
-      />
-
-      {/* ENCABEZADO */}
       <Header
         title="Intercambios"
         subtitle="Consulta tus intercambios de servicios"
         showBack={true}
       />
 
-      {/* CONTENIDO */}
       <View style={styles.body}>
-
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-
-          {/* PESTAÑAS */}
           <View style={styles.tabsContainer}>
-
             {pestañas.map((item) => {
-
               const activo = filtro === item.nombre;
-
               return (
                 <TouchableOpacity
                   key={item.nombre}
-                  style={[
-                    styles.tabButton,
-                    activo && styles.tabActive,
-                  ]}
+                  style={[styles.tabButton, activo && styles.tabActive]}
                   onPress={() => setFiltro(item.nombre)}
                   activeOpacity={0.8}
                 >
-
                   <Text
-                    style={[
-                      styles.tabText,
-                      activo && styles.tabTextActive,
-                    ]}
+                    style={[styles.tabText, activo && styles.tabTextActive]}
                   >
                     {item.nombre} ({item.cantidad})
                   </Text>
-
                 </TouchableOpacity>
               );
             })}
-
           </View>
 
-          {/* ESTADÍSTICAS */}
           <View style={styles.statsContainer}>
-
             <View style={styles.statCard}>
-              <Text style={styles.statNumber}>
-                3
-              </Text>
-
-              <Text style={styles.statLabel}>
-                En curso
-              </Text>
+              <Text style={styles.statNumber}>3</Text>
+              <Text style={styles.statLabel}>En curso</Text>
             </View>
 
             <View style={styles.statCard}>
-              <Text style={[styles.statNumber, styles.greenNumber]}>
-                12
-              </Text>
-
-              <Text style={styles.statLabel}>
-                Completados
-              </Text>
+              <Text style={[styles.statNumber, styles.greenNumber]}>12</Text>
+              <Text style={styles.statLabel}>Completados</Text>
             </View>
 
             <View style={styles.statCard}>
-              <Text style={[styles.statNumber, styles.redNumber]}>
-                1
-              </Text>
-
-              <Text style={styles.statLabel}>
-                Cancelados
-              </Text>
+              <Text style={[styles.statNumber, styles.redNumber]}>1</Text>
+              <Text style={styles.statLabel}>Cancelados</Text>
             </View>
-
           </View>
 
-          {/* TÍTULO DE LA LISTA */}
           <Text style={styles.sectionTitle}>
             {filtro === 'En curso'
               ? 'Intercambios en curso'
@@ -424,44 +301,27 @@ export default function IntercambiosScreen() {
                 : 'Intercambios cancelados'}
           </Text>
 
-          {/* LISTA DE INTERCAMBIOS */}
           {resultados.length > 0 ? (
             resultados.map(renderTarjeta)
           ) : (
             <View style={styles.emptyContainer}>
-              <Ionicons
-                name="file-tray-outline"
-                size={32}
-                color="#94A3B8"
-              />
-
+              <Ionicons name="file-tray-outline" size={32} color="#94A3B8" />
               <Text style={styles.emptyText}>
                 No hay intercambios en esta sección
               </Text>
             </View>
           )}
-
         </ScrollView>
-
       </View>
-
-      {/* NAVEGACIÓN INFERIOR */}
-      <BottomNav
-        role="participant"
-        activeTab="Solicitudes"
-      />
-
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-
   container: {
     flex: 1,
     backgroundColor: colors.primary,
   },
-
   body: {
     flex: 1,
     backgroundColor: colors.background,
@@ -470,18 +330,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
     paddingTop: 15,
   },
-
   scrollContent: {
     paddingBottom: 15,
   },
-
-  // PESTAÑAS
   tabsContainer: {
     flexDirection: 'row',
     gap: 8,
     marginBottom: 12,
   },
-
   tabButton: {
     flex: 1,
     height: 36,
@@ -493,29 +349,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 3,
   },
-
   tabActive: {
     backgroundColor: colors.primary,
     borderColor: colors.primary,
   },
-
   tabText: {
     fontSize: 10,
     fontWeight: '700',
     color: '#475569',
   },
-
   tabTextActive: {
     color: '#FFFFFF',
   },
-
-  // ESTADÍSTICAS
   statsContainer: {
     flexDirection: 'row',
     gap: 8,
     marginBottom: 15,
   },
-
   statCard: {
     flex: 1,
     height: 50,
@@ -526,28 +376,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
   statNumber: {
     fontSize: 16,
     fontWeight: '700',
     color: colors.primary,
   },
-
   greenNumber: {
     color: '#16A34A',
   },
-
   redNumber: {
     color: '#EF4444',
   },
-
   statLabel: {
     fontSize: 9,
     color: '#64748B',
     marginTop: 1,
   },
-
-  // TÍTULO
   sectionTitle: {
     fontSize: 13,
     fontWeight: '700',
@@ -555,8 +399,6 @@ const styles = StyleSheet.create({
     marginBottom: 9,
     marginLeft: 2,
   },
-
-  // TARJETAS
   exchangeCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
@@ -565,12 +407,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#EDF0F5',
   },
-
   cardHeader: {
     flexDirection: 'row',
     alignItems: 'flex-start',
   },
-
   categoryIcon: {
     width: 43,
     height: 43,
@@ -579,27 +419,22 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 10,
   },
-
   cardInfo: {
     flex: 1,
     paddingTop: 1,
   },
-
   serviceName: {
     fontSize: 11,
     fontWeight: '700',
     color: colors.textPrimary,
     marginBottom: 5,
   },
-
-  // PERSONA
   personRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
     marginBottom: 5,
   },
-
   personIcon: {
     width: 19,
     height: 19,
@@ -608,97 +443,75 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
   personName: {
     fontSize: 9,
     color: '#475569',
   },
-
   typeBadge: {
     backgroundColor: '#F1F3F6',
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 10,
   },
-
   typeText: {
     fontSize: 8,
     fontWeight: '600',
     color: '#475569',
   },
-
-  // DETALLES
   detailsRow: {
     flexDirection: 'row',
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: 5,
   },
-
   detailText: {
     fontSize: 9,
     color: '#64748B',
   },
-
   creditsText: {
     fontSize: 9,
     fontWeight: '600',
   },
-
   positiveCredits: {
     color: '#16A34A',
   },
-
   negativeCredits: {
     color: '#64748B',
   },
-
-  // ESTADOS
   statusBadge: {
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 12,
     marginLeft: 4,
   },
-
   inProgressBadge: {
     backgroundColor: '#E3EAF9',
   },
-
   pendingBadge: {
     backgroundColor: '#FFF0DB',
   },
-
   completedBadge: {
     backgroundColor: '#DFF5E9',
   },
-
   cancelledBadge: {
     backgroundColor: '#FCE5E8',
   },
-
   statusText: {
     fontSize: 8,
     fontWeight: '700',
   },
-
   inProgressText: {
     color: colors.primary,
   },
-
   pendingText: {
     color: '#D97706',
   },
-
   completedText: {
     color: '#16864D',
   },
-
   cancelledText: {
     color: '#E11D48',
   },
-
-  // BOTONES
   cardActions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
@@ -706,7 +519,6 @@ const styles = StyleSheet.create({
     gap: 7,
     marginTop: 8,
   },
-
   detailsButton: {
     height: 29,
     minWidth: 82,
@@ -716,13 +528,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-
   detailsText: {
     fontSize: 9,
     fontWeight: '700',
     color: colors.primary,
   },
-
   completeButton: {
     height: 29,
     paddingHorizontal: 10,
@@ -733,13 +543,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 4,
   },
-
   completeText: {
     fontSize: 9,
     fontWeight: '700',
     color: '#FFFFFF',
   },
-
   cancelButton: {
     height: 29,
     minWidth: 67,
@@ -749,24 +557,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-
   cancelText: {
     fontSize: 9,
     fontWeight: '700',
     color: '#E11D48',
   },
-
-  // SIN RESULTADOS
   emptyContainer: {
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 40,
   },
-
   emptyText: {
     fontSize: 11,
     color: colors.textSecondary,
     marginTop: 10,
   },
-
 });

@@ -1,5 +1,3 @@
-//Screen perfil del participante
-
 import React from 'react';
 import {
   View,
@@ -8,19 +6,19 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { router } from 'expo-router';
 import { globalStyles } from '../../styles/globalStyles';
 import { colors, spacing, borderRadius, typography } from '../../styles/theme';
 import Header from '../../components/Header';
-import BottomNav from '../../components/BottomNav';
+import Button from '../../components/Button';
 
-export default function PerfilParticipanteScreen() {
+export default function ParticipantePerfilScreen() {
   return (
     <View style={globalStyles.screenContainer}>
-      {/* Encabezado */}
       <Header
         title="Mi perfil"
         subtitle="Tu información personal"
-        showBack={true}
+        showBack={false}
         rightComponent={
           <TouchableOpacity activeOpacity={0.7} style={estilos.botonEngranaje}>
             <Text style={{ fontSize: 18, color: colors.white }}>⚙️</Text>
@@ -28,13 +26,11 @@ export default function PerfilParticipanteScreen() {
         }
       />
 
-      {/* Contenido en ScrollView */}
       <View style={estilos.cuerpo}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={estilos.contenidoScroll}
         >
-          {/* Tarjeta de Resumen de Perfil */}
           <View style={estilos.tarjetaPerfil}>
             <View style={estilos.contenedorAvatar}>
               <View style={estilos.circuloAvatar}>
@@ -56,7 +52,66 @@ export default function PerfilParticipanteScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Tarjeta Información Personal */}
+          {/* Accesos de actividad */}
+          <View style={estilos.tarjetaSeccion}>
+            <View style={estilos.filaTituloSeccion}>
+              <View style={estilos.filaIconoTitulo}>
+                <Text style={estilos.icono}>⭐</Text>
+                <Text style={estilos.tituloSeccion}>Mi actividad</Text>
+              </View>
+            </View>
+
+            <TouchableOpacity
+              style={estilos.elementoMenu}
+              activeOpacity={0.7}
+              onPress={() => router.push('/mis-creditos')}
+            >
+              <Text style={{ fontSize: 16, marginRight: 8 }}>⏳</Text>
+              <Text style={estilos.tituloElementoMenu}>Mis créditos (8 disponibles)</Text>
+              <Text style={estilos.flecha}>›</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={estilos.elementoMenu}
+              activeOpacity={0.7}
+              onPress={() => router.push('/intercambios')}
+            >
+              <Text style={{ fontSize: 16, marginRight: 8 }}>🔄</Text>
+              <Text style={estilos.tituloElementoMenu}>Mis intercambios</Text>
+              <Text style={estilos.flecha}>›</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={estilos.elementoMenu}
+              activeOpacity={0.7}
+              onPress={() => router.push('/historial')}
+            >
+              <Text style={{ fontSize: 16, marginRight: 8 }}>📜</Text>
+              <Text style={estilos.tituloElementoMenu}>Historial</Text>
+              <Text style={estilos.flecha}>›</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={estilos.elementoMenu}
+              activeOpacity={0.7}
+              onPress={() => router.push('/calificaciones')}
+            >
+              <Text style={{ fontSize: 16, marginRight: 8 }}>🌟</Text>
+              <Text style={estilos.tituloElementoMenu}>Calificaciones (4.8)</Text>
+              <Text style={estilos.flecha}>›</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[estilos.elementoMenu, { borderBottomWidth: 0 }]}
+              activeOpacity={0.7}
+              onPress={() => router.push('/mis-favoritos')}
+            >
+              <Text style={{ fontSize: 16, marginRight: 8 }}>❤️</Text>
+              <Text style={estilos.tituloElementoMenu}>Mis favoritos</Text>
+              <Text style={estilos.flecha}>›</Text>
+            </TouchableOpacity>
+          </View>
+
           <View style={estilos.tarjetaSeccion}>
             <View style={estilos.filaTituloSeccion}>
               <View style={estilos.filaIconoTitulo}>
@@ -94,7 +149,6 @@ export default function PerfilParticipanteScreen() {
             </View>
           </View>
 
-          {/* Tarjeta Sobre Mí */}
           <View style={estilos.tarjetaSeccion}>
             <View style={estilos.filaTituloSeccion}>
               <View style={estilos.filaIconoTitulo}>
@@ -113,7 +167,6 @@ export default function PerfilParticipanteScreen() {
             </View>
           </View>
 
-          {/* Tarjeta Seguridad */}
           <View style={estilos.tarjetaSeccion}>
             <View style={estilos.filaIconoTitulo}>
               <Text style={estilos.icono}>🛡️</Text>
@@ -128,15 +181,18 @@ export default function PerfilParticipanteScreen() {
 
             <TouchableOpacity style={estilos.elementoMenu} activeOpacity={0.7}>
               <Text style={{ fontSize: 16, marginRight: 8 }}>🛡️</Text>
-              <Text style={estilos.tituloElementoMenu}>Verificar correo electrónico</Text>
+              <Text style={estilos.tituloElementoMenu}>Verificar correo electrónico "revisar"</Text>
               <Text style={estilos.flecha}>›</Text>
             </TouchableOpacity>
           </View>
+
+          <Button
+            title="Cerrar sesión"
+            icon={<Text style={{ color: colors.white, marginRight: 6 }}>🚪</Text>}
+           onPress={() => router.replace('/')}
+          />
         </ScrollView>
       </View>
-
-      {/* Navegación inferior con pestaña Perfil activa */}
-      <BottomNav role="participant" activeTab="Perfil" />
     </View>
   );
 }
