@@ -1,8 +1,3 @@
-/**
- * components/Button.js
- * Botón reutilizable con variantes: primary, secondary, danger, destructive
- */
-
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, View } from 'react-native';
 import { globalStyles } from '../styles/globalStyles';
