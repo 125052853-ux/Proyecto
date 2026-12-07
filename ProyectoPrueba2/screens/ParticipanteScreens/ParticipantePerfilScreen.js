@@ -76,7 +76,7 @@ export default function ParticipantePerfilScreen() {
     }
 
     await cerrarSesion();
-    router.replace('/');
+    router.replace('/login');
   };
 
   return (

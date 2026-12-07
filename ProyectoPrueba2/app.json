@@ -2,6 +2,7 @@
   "expo": {
     "name": "Banco de Tiempo y Talento",
     "slug": "banco-tiempo-talento",
+    "owner": "antonio_rmz",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/banco-tiempo.png",
@@ -46,7 +47,7 @@
         }
       },
       "eas": {
-        "projectId": "c5014a5a-5b2e-41b1-9a3f-b3b85cbcd11d"
+        "projectId": "3ee4fa32-ff77-4707-87a2-3bac7b784315"
       }
     }
   }

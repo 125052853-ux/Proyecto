@@ -15,6 +15,8 @@ con categorías, participantes y servicios de ejemplo.
 
 ## Cuentas de prueba
 
+ verificar bien los correos para evitar confusiones
+ 
 | Rol | Correo | Contraseña |
 |---|---|---|
 | Root | root@banco.com | Root1234 |

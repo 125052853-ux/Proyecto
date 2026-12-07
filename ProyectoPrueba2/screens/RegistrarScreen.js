@@ -124,30 +124,7 @@ export default function RegistrarScreen() {
             onChangeText={setConfirmar}
           />
 
-          <TouchableOpacity
-            activeOpacity={0.7}
-            style={estilos.filaTerminos}
-            onPress={() => setAceptoTerminos((prev) => !prev)}
-          >
-            <View style={[estilos.casilla, aceptoTerminos && estilos.casillaActiva]}>
-              {aceptoTerminos ? <Text style={estilos.marcaCasilla}>✓</Text> : null}
-            </View>
-            <Text style={estilos.textoTerminos}>
-              Acepto los{' '}
-              <Text
-                style={estilos.enlaceTerminos}
-                onPress={() =>
-                  avisar(
-                    'Términos y condiciones',
-                    'Al registrarte en Banco de Tiempo y Talento te comprometes a usar la plataforma de forma respetuosa y honesta en el intercambio de horas y servicios.'
-                  )
-                }
-              >
-                términos y condiciones
-              </Text>
-            </Text>
-          </TouchableOpacity>
-
+          
           {error ? (
             <Text style={estilos.error}>
               {error}

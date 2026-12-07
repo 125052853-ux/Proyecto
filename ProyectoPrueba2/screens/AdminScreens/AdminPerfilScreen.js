@@ -8,11 +8,20 @@ import {
   StyleSheet,
   Image,
 } from 'react-native';
+
 import { router } from 'expo-router';
+
 import { globalStyles } from '../../styles/globalStyles';
-import { colors, spacing, borderRadius, typography } from '../../styles/theme';
+import {
+  colors,
+  spacing,
+  borderRadius,
+  typography,
+} from '../../styles/theme';
+
 import Header from '../../components/Header';
 import Button from '../../components/Button';
+
 import {
   EditarPerfilModal,
   CambiarContrasenaModal,
@@ -20,11 +29,17 @@ import {
   NotificacionesModal,
   seleccionarFotoPerfil,
 } from '../../components/CuentaModales';
+
 import { useAuth } from '../../context/AuthContext';
 import { avisar, confirmar } from '../../utils/dialogos';
 
 export default function AdminPerfilScreen() {
-  const { usuario, cerrarSesion, refrescarUsuario } = useAuth();
+  const {
+    usuario,
+    cerrarSesion,
+    refrescarUsuario,
+  } = useAuth();
+
   const [modal, setModal] = useState(null);
 
   if (!usuario) return null;
@@ -35,9 +50,15 @@ export default function AdminPerfilScreen() {
   const cambiarFoto = async () => {
     try {
       const uri = await seleccionarFotoPerfil(usuario.id);
-      if (uri) await refrescarUsuario();
+
+      if (uri) {
+        await refrescarUsuario();
+      }
     } catch (e) {
-      avisar('No se pudo cambiar la foto', e.message);
+      avisar(
+        'No se pudo cambiar la foto',
+        e.message
+      );
     }
   };
 
@@ -54,27 +75,45 @@ export default function AdminPerfilScreen() {
     router.push(ruta);
   };
 
-  // CERRAR SESIÓN
+  // CERRAR SESIÓN Y REGRESAR AL LOGIN
   const salir = async () => {
-    if (
-      !(await confirmar(
-        'Cerrar sesión',
-        '¿Deseas cerrar tu sesión?',
-        'Cerrar sesión',
-        true
-      ))
-    ) return;
+    const deseaSalir = await confirmar(
+      'Cerrar sesión',
+      '¿Deseas cerrar tu sesión?',
+      'Cerrar sesión',
+      true
+    );
 
-    await cerrarSesion();
-    router.replace('/');
+    if (!deseaSalir) return;
+
+    try {
+      await cerrarSesion();
+
+      router.replace('/login');
+    } catch (error) {
+      console.error(
+        'Error al cerrar sesión:',
+        error
+      );
+
+      avisar(
+        'Error',
+        'No se pudo cerrar la sesión. Inténtalo nuevamente.'
+      );
+    }
   };
 
-  const permisosActivos = Object.entries(usuario.permisos || {})
-    .filter(([, v]) => v)
-    .map(([k]) => k);
+  // OBTENER PERMISOS ACTIVOS
+  const permisosActivos = Object.entries(
+    usuario.permisos || {}
+  )
+    .filter(([, valor]) => valor)
+    .map(([permiso]) => permiso);
 
   return (
     <View style={globalStyles.screenContainer}>
+
+      {/* ENCABEZADO */}
       <Header
         title="Mi perfil"
         subtitle="Información de la cuenta"
@@ -90,6 +129,7 @@ export default function AdminPerfilScreen() {
           {/* INFORMACIÓN DEL PERFIL */}
           <View style={styles.profileSummaryCard}>
             <View style={styles.avatarWrapper}>
+
               <TouchableOpacity
                 style={styles.avatarCircle}
                 onPress={cambiarFoto}
@@ -97,11 +137,15 @@ export default function AdminPerfilScreen() {
               >
                 {usuario.foto_uri ? (
                   <Image
-                    source={{ uri: usuario.foto_uri }}
+                    source={{
+                      uri: usuario.foto_uri,
+                    }}
                     style={extra.foto}
                   />
                 ) : (
-                  <Text style={styles.avatarEmoji}>👤</Text>
+                  <Text style={styles.avatarEmoji}>
+                    👤
+                  </Text>
                 )}
               </TouchableOpacity>
 
@@ -109,8 +153,11 @@ export default function AdminPerfilScreen() {
                 style={styles.cameraBadge}
                 onPress={cambiarFoto}
               >
-                <Text style={styles.cameraIcon}>📷</Text>
+                <Text style={styles.cameraIcon}>
+                  📷
+                </Text>
               </TouchableOpacity>
+
             </View>
 
             <View style={styles.profileMeta}>
@@ -123,7 +170,10 @@ export default function AdminPerfilScreen() {
               </Text>
 
               <View style={styles.roleBadgePill}>
-                <Text style={styles.roleCheckIcon}>✓</Text>
+                <Text style={styles.roleCheckIcon}>
+                  ✓
+                </Text>
+
                 <Text style={styles.roleBadgeText}>
                   {usuario.rol}
                 </Text>
@@ -133,9 +183,13 @@ export default function AdminPerfilScreen() {
 
           {/* INFORMACIÓN PERSONAL */}
           <View style={styles.sectionCard}>
+
             <View style={styles.sectionTitleRow}>
               <View style={styles.titleWithIcon}>
-                <Text style={styles.sectionIcon}>👤</Text>
+                <Text style={styles.sectionIcon}>
+                  👤
+                </Text>
+
                 <Text style={styles.sectionTitle}>
                   Información personal
                 </Text>
@@ -156,6 +210,7 @@ export default function AdminPerfilScreen() {
               <Text style={styles.infoFieldLabel}>
                 Nombre completo
               </Text>
+
               <Text style={styles.infoFieldValue}>
                 {usuario.nombre}
               </Text>
@@ -165,6 +220,7 @@ export default function AdminPerfilScreen() {
               <Text style={styles.infoFieldLabel}>
                 Correo electrónico
               </Text>
+
               <Text style={styles.infoFieldValue}>
                 {usuario.correo}
               </Text>
@@ -174,6 +230,7 @@ export default function AdminPerfilScreen() {
               <Text style={styles.infoFieldLabel}>
                 Teléfono
               </Text>
+
               <Text style={styles.infoFieldValue}>
                 {usuario.telefono || 'Sin registrar'}
               </Text>
@@ -188,16 +245,22 @@ export default function AdminPerfilScreen() {
               <Text style={styles.infoFieldLabel}>
                 Permisos
               </Text>
+
               <Text style={styles.infoFieldValue}>
                 {permisosActivos.join(', ') || 'Ninguno'}
               </Text>
             </View>
+
           </View>
 
           {/* ADMINISTRACIÓN ROOT */}
           <View style={styles.sectionCard}>
+
             <View style={styles.titleWithIcon}>
-              <Text style={styles.sectionIcon}>🛡️</Text>
+              <Text style={styles.sectionIcon}>
+                🛡️
+              </Text>
+
               <Text style={styles.sectionTitle}>
                 Administración Root
               </Text>
@@ -206,7 +269,9 @@ export default function AdminPerfilScreen() {
             <TouchableOpacity
               style={styles.menuRow}
               activeOpacity={0.7}
-              onPress={() => irARoot('/(root)/administradores')}
+              onPress={() =>
+                irARoot('/(root)/administradores')
+              }
             >
               <View
                 style={[
@@ -214,7 +279,9 @@ export default function AdminPerfilScreen() {
                   { backgroundColor: '#E8EDF9' },
                 ]}
               >
-                <Text style={{ fontSize: 16 }}>👑</Text>
+                <Text style={{ fontSize: 16 }}>
+                  👑
+                </Text>
               </View>
 
               <View style={styles.menuTextGroup}>
@@ -229,15 +296,19 @@ export default function AdminPerfilScreen() {
                 </Text>
               </View>
 
-              <Text style={styles.chevron}>›</Text>
+              <Text style={styles.chevron}>
+                ›
+              </Text>
             </TouchableOpacity>
 
             {/* CATEGORÍAS: SOLO ADMIN */}
-            {!esRoot ? (
+            {!esRoot && (
               <TouchableOpacity
                 style={styles.menuRow}
                 activeOpacity={0.7}
-                onPress={() => router.push('/(root)/categorias')}
+                onPress={() =>
+                  router.push('/(admin)/categorias')
+                }
               >
                 <View
                   style={[
@@ -245,7 +316,9 @@ export default function AdminPerfilScreen() {
                     { backgroundColor: '#FEF6E6' },
                   ]}
                 >
-                  <Text style={{ fontSize: 16 }}>📁</Text>
+                  <Text style={{ fontSize: 16 }}>
+                    📁
+                  </Text>
                 </View>
 
                 <View style={styles.menuTextGroup}>
@@ -258,20 +331,28 @@ export default function AdminPerfilScreen() {
                   </Text>
                 </View>
 
-                <Text style={styles.chevron}>›</Text>
+                <Text style={styles.chevron}>
+                  ›
+                </Text>
               </TouchableOpacity>
-            ) : null}
+            )}
+
           </View>
 
           {/* SEGURIDAD */}
           <View style={styles.sectionCard}>
+
             <View style={styles.titleWithIcon}>
-              <Text style={styles.sectionIcon}>🔒</Text>
+              <Text style={styles.sectionIcon}>
+                🔒
+              </Text>
+
               <Text style={styles.sectionTitle}>
                 Seguridad
               </Text>
             </View>
 
+            {/* CAMBIAR CONTRASEÑA */}
             <TouchableOpacity
               style={styles.menuRow}
               activeOpacity={0.7}
@@ -283,7 +364,9 @@ export default function AdminPerfilScreen() {
                   { backgroundColor: '#E8EDF9' },
                 ]}
               >
-                <Text style={{ fontSize: 16 }}>🔑</Text>
+                <Text style={{ fontSize: 16 }}>
+                  🔑
+                </Text>
               </View>
 
               <View style={styles.menuTextGroup}>
@@ -296,9 +379,12 @@ export default function AdminPerfilScreen() {
                 </Text>
               </View>
 
-              <Text style={styles.chevron}>›</Text>
+              <Text style={styles.chevron}>
+                ›
+              </Text>
             </TouchableOpacity>
 
+            {/* VERIFICACIÓN EN DOS PASOS */}
             <TouchableOpacity
               style={styles.menuRow}
               activeOpacity={0.7}
@@ -310,7 +396,9 @@ export default function AdminPerfilScreen() {
                   { backgroundColor: '#E6F8F0' },
                 ]}
               >
-                <Text style={{ fontSize: 16 }}>🛡️</Text>
+                <Text style={{ fontSize: 16 }}>
+                  🛡️
+                </Text>
               </View>
 
               <View style={styles.menuTextGroup}>
@@ -325,19 +413,27 @@ export default function AdminPerfilScreen() {
                 </Text>
               </View>
 
-              <Text style={styles.chevron}>›</Text>
+              <Text style={styles.chevron}>
+                ›
+              </Text>
             </TouchableOpacity>
+
           </View>
 
-          {/* NOTIFICACIONES */}
+          {/* PREFERENCIAS */}
           <View style={styles.sectionCard}>
+
             <View style={styles.titleWithIcon}>
-              <Text style={styles.sectionIcon}>⚙️</Text>
+              <Text style={styles.sectionIcon}>
+                ⚙️
+              </Text>
+
               <Text style={styles.sectionTitle}>
                 Preferencias
               </Text>
             </View>
 
+            {/* NOTIFICACIONES */}
             <TouchableOpacity
               style={styles.menuRow}
               activeOpacity={0.7}
@@ -349,7 +445,9 @@ export default function AdminPerfilScreen() {
                   { backgroundColor: '#EEF2F6' },
                 ]}
               >
-                <Text style={{ fontSize: 16 }}>🔔</Text>
+                <Text style={{ fontSize: 16 }}>
+                  🔔
+                </Text>
               </View>
 
               <View style={styles.menuTextGroup}>
@@ -364,8 +462,11 @@ export default function AdminPerfilScreen() {
                 </Text>
               </View>
 
-              <Text style={styles.chevron}>›</Text>
+              <Text style={styles.chevron}>
+                ›
+              </Text>
             </TouchableOpacity>
+
           </View>
 
           {/* CERRAR SESIÓN */}
@@ -390,6 +491,7 @@ export default function AdminPerfilScreen() {
       </View>
 
       {/* MODALES */}
+
       <EditarPerfilModal
         visible={modal === 'editar'}
         usuario={usuario}
@@ -433,6 +535,7 @@ const extra = StyleSheet.create({
 
 // ESTILOS
 const styles = StyleSheet.create({
+
   body: {
     flex: 1,
     backgroundColor: '#F8FAFC',
@@ -649,4 +752,5 @@ const styles = StyleSheet.create({
   logoutBtn: {
     marginVertical: spacing.md,
   },
+
 });
