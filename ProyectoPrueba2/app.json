@@ -4,33 +4,50 @@
     "slug": "banco-tiempo-talento",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/banco-tiempo.png",
     "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/banco-tiempo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0C3363"
+    },
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "package": "com.bancotiempo.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+        "backgroundColor": "#0C3363",
+        "foregroundImage": "./assets/banco-tiempo.png"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-router",
-      "expo-status-bar",
       "expo-sqlite",
       [
         "expo-image-picker",
         {
           "photosPermission": "La app necesita acceso a tus fotos para cambiar tu imagen de perfil."
         }
-      ]
+      ],
+      "expo-font"
     ],
-    "scheme": "bancotiempo"
+    "scheme": "bancotiempo",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c5014a5a-5b2e-41b1-9a3f-b3b85cbcd11d"
+      }
+    }
   }
 }

@@ -21,6 +21,7 @@ export default function RegistrarScreen() {
   const [telefono, setTelefono] = useState('');
   const [contrasena, setContrasena] = useState('');
   const [confirmar, setConfirmar] = useState('');
+  const [aceptoTerminos, setAceptoTerminos] = useState(false);
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
 
@@ -35,6 +36,7 @@ export default function RegistrarScreen() {
         telefono,
         contrasena,
         confirmar,
+        aceptoTerminos,
       });
 
       avisar(
@@ -121,6 +123,30 @@ export default function RegistrarScreen() {
             value={confirmar}
             onChangeText={setConfirmar}
           />
+
+          <TouchableOpacity
+            activeOpacity={0.7}
+            style={estilos.filaTerminos}
+            onPress={() => setAceptoTerminos((prev) => !prev)}
+          >
+            <View style={[estilos.casilla, aceptoTerminos && estilos.casillaActiva]}>
+              {aceptoTerminos ? <Text style={estilos.marcaCasilla}>✓</Text> : null}
+            </View>
+            <Text style={estilos.textoTerminos}>
+              Acepto los{' '}
+              <Text
+                style={estilos.enlaceTerminos}
+                onPress={() =>
+                  avisar(
+                    'Términos y condiciones',
+                    'Al registrarte en Banco de Tiempo y Talento te comprometes a usar la plataforma de forma respetuosa y honesta en el intercambio de horas y servicios.'
+                  )
+                }
+              >
+                términos y condiciones
+              </Text>
+            </Text>
+          </TouchableOpacity>
 
           {error ? (
             <Text style={estilos.error}>
@@ -217,6 +243,47 @@ const estilos = StyleSheet.create({
 
   icono: {
     fontSize: 15,
+  },
+
+  filaTerminos: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: spacing.xs,
+    marginBottom: spacing.md,
+    gap: spacing.sm,
+  },
+
+  casilla: {
+    width: 22,
+    height: 22,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  casillaActiva: {
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
+  },
+
+  marcaCasilla: {
+    color: colors.white,
+    fontSize: 14,
+    fontWeight: typography.fontWeights.bold,
+  },
+
+  textoTerminos: {
+    flex: 1,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textSecondary,
+  },
+
+  enlaceTerminos: {
+    color: colors.primary,
+    fontWeight: typography.fontWeights.bold,
   },
 
   error: {
